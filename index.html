@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Potobooth Tish ✨</title>
+<style>
+  :root {
+    --bg: #fff5f8;
+    --card: #ffffff;
+    --pink: #ff6b9d;
+    --pink-dark: #e84e82;
+    --pink-soft: #ffe3ed;
+    --purple: #9b6dff;
+    --mint: #4ecdc4;
+    --text: #3d2c3e;
+    --muted: #7d687e;
+    --border: #f5d0de;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at top left, #ffe6f0, #fff8fb 45%, #f3e8ff 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px 12px 40px;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  /* Welcome Banner */
+  .welcome-banner {
+    background: linear-gradient(135deg, #ff7eb3 0%, #ff758c 50%, #9b6dff 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 20px 22px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(255, 107, 157, 0.25);
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .welcome-banner h1 {
+    margin: 0 0 6px;
+    font-size: 1.55rem;
+    letter-spacing: 0.3px;
+  }
+  .welcome-banner p {
+    margin: 0 auto;
+    max-width: 680px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    opacity: 0.96;
+  }
+  .welcome-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .badge {
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  /* Main Layout */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 820px) {
+    .main-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: start;
+    }
+  }
+  .panel {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 16px;
+    box-shadow: 0 8px 20px rgba(61, 44, 62, 0.05);
+  }
+
+  /* Pose Recommendation Card ABOVE Camera */
+  .pose-card {
+    background: linear-gradient(135deg, #fff0f6, #f5eeff);
+    border: 2px dashed var(--pink);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .pose-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pose-emoji {
+    font-size: 1.8rem;
+    background: #fff;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+    flex-shrink: 0;
+  }
+  .pose-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--pink-dark);
+    letter-spacing: 0.5px;
+  }
+  .pose-text {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .btn-mini {
+    background: #fff;
+    border: 1.5px solid var(--pink);
+    color: var(--pink-dark);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 7px 11px;
+    border-radius: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.15s;
+  }
+  .btn-mini:active { transform: scale(0.96); }
+
+  /* Clean Camera Box (NO overlay buttons inside) */
+  .camera-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #1f1720;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 3px solid var(--pink-soft);
+  }
+  video#cameraVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.2s;
+  }
+  video#cameraVideo.mirrored {
+    transform: scaleX(-1);
+  }
+  .countdown-overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(25, 15, 28, 0.35);
+    color: #fff;
+    font-size: 5rem;
+    font-weight: 900;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.5);
+    pointer-events: none;
+  }
+  .flash-overlay {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s;
+  }
+  .camera-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    padding: 16px;
+    background: #2a1f2d;
+  }
+
+  /* Camera Controls BELOW Camera Box */
+  .camera-tools-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 10px;
+    background: #fff8fb;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    justify-content: center;
+  }
+  .tool-btn {
+    flex: 1 1 auto;
+    min-width: 105px;
+    background: #fff;
+    border: 1.5px solid #e7c5d3;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.83rem;
+    padding: 8px 10px;
+    border-radius: 11px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: 0.15s;
+  }
+  .tool-btn.active {
+    background: var(--pink-soft);
+    border-color: var(--pink);
+    color: var(--pink-dark);
+  }
+  .tool-btn:active { transform: scale(0.97); }
+
+  /* Settings Row */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .setting-box {
+    background: #faf6fb;
+    border: 1px solid #ead8ec;
+    border-radius: 12px;
+    padding: 8px 10px;
+  }
+  .setting-box label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .pill-group {
+    display: flex;
+    gap: 5px;
+  }
+  .pill {
+    flex: 1;
+    border: 1px solid #dfc5e2;
+    background: #fff;
+    border-radius: 8px;
+    padding: 5px 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .pill.active {
+    background: var(--purple);
+    color: #fff;
+    border-color: var(--purple);
+  }
+
+  /* Filter Strip */
+  .section-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--muted);
+    margin: 14px 0 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .filter-scroll {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .filter-chip {
+    border: 1.5px solid #ead0dc;
+    background: #fff;
+    border-radius: 11px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .filter-chip.active {
+    background: var(--pink);
+    color: #fff;
+    border-color: var(--pink);
+  }
+
+  /* Primary Action Buttons */
+  .action-row {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+    color: #fff;
+    border: none;
+    border-radius: 15px;
+    padding: 13px 16px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(232, 78, 130, 0.3);
+  }
+  .btn-primary:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-surprise {
+    background: linear-gradient(135deg, #9b6dff, #6c5ce7);
+    color: #fff;
+    border: none;
+    border-radius: 15px;
+    padding: 13px 12px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(108, 92, 231, 0.25);
+  }
+
+  /* Right Panel: Strip Preview & Editor */
+  .strip-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .canvas-frame-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.12);
+    overflow: hidden;
+    touch-action: none;
+  }
+  canvas#stripCanvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  .hint-drag {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 7px;
+    text-align: center;
+  }
+
+  /* Customization Controls */
+  .color-row, .pattern-row, .sticker-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .swatch {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2.5px solid #fff;
+    box-shadow: 0 0 0 1.5px #d8bfd0;
+    cursor: pointer;
+  }
+  .swatch.active {
+    box-shadow: 0 0 0 2.5px var(--pink-dark);
+    transform: scale(1.1);
+  }
+  .pat-btn, .stk-btn {
+    background: #fff;
+    border: 1.5px solid #e6cad8;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pat-btn.active {
+    background: var(--pink-soft);
+    border-color: var(--pink);
+    color: var(--pink-dark);
+  }
+  .stk-btn {
+    font-size: 1.15rem;
+    padding: 5px 9px;
+  }
+  .caption-input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1.5px solid #e6cad8;
+    border-radius: 11px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text);
+  }
+
+  /* Download & GIF Progress */
+  .download-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 14px;
+  }
+  .btn-dl {
+    border: none;
+    border-radius: 13px;
+    padding: 11px 12px;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    color: #fff;
+  }
+  .btn-png { background: #ff6b9d; }
+  .btn-gif { background: #00b894; }
+  .btn-dl:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .gif-box {
+    margin-top: 12px;
+    background: #f0fdf9;
+    border: 1.5px solid #a3e4d7;
+    border-radius: 14px;
+    padding: 12px;
+    display: none;
+  }
+  .progress-track {
+    width: 100%;
+    height: 12px;
+    background: #d1f2eb;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #00b894, #0984e3);
+    transition: width 0.1s;
+  }
+  .gif-preview-wrap {
+    text-align: center;
+    margin-top: 10px;
+  }
+  .gif-preview-wrap img {
+    max-width: 180px;
+    border-radius: 10px;
+    border: 2px solid #00b894;
+  }
+
+  /* Feedback & Collaboration Table Section */
+  .feedback-section {
+    margin-top: 22px;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 8px 20px rgba(61, 44, 62, 0.05);
+  }
+  .feedback-header {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .feedback-header h2 {
+    margin: 0 0 4px;
+    font-size: 1.2rem;
+    color: var(--pink-dark);
+  }
+  .feedback-header p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table.wa-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: #fffafd;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  table.wa-table th, table.wa-table td {
+    border: 1.5px solid #f3d4e1;
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  table.wa-table th {
+    background: #ffe6f0;
+    color: var(--pink-dark);
+    font-weight: 800;
+    width: 30%;
+  }
+  .table-input, .table-select, .table-textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #e5c3d2;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    background: #fff;
+    color: var(--text);
+  }
+  .table-textarea {
+    min-height: 74px;
+    resize: vertical;
+  }
+  .btn-wa-send {
+    margin-top: 12px;
+    width: 100%;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-size: 0.98rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.28);
+  }
+  .btn-wa-send:active { transform: scale(0.98); }
+
+  footer {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Welcome & Greeting Banner -->
+  <header class="welcome-banner">
+    <h1>✨ Selamat Datang di Potobooth Tish! ✨</h1>
+    <p>
+      Abadikan momen seru, lucu, dan estetikmu langsung dari browser tanpa ribet!
+      Ajak teman, pasangan, atau sahabatmu cobain berbagai filter imut, bingkai gemas, stiker bebas geser, dan GIF HD—lalu bagikan hasil fotomu biar makin ramai! 💖📸
+    </p>
+    <div class="welcome-badges">
+      <span class="badge">📸 Gratis &amp; Langsung Jadi</span>
+      <span class="badge">🎞️ Export Strip PNG &amp; GIF HD</span>
+      <span class="badge">🎲 Mode Tish Surprise!</span>
+    </div>
+  </header>
+
+  <div class="main-grid">
+    <!-- LEFT PANEL: CAMERA & CONTROLS -->
+    <section class="panel">
+
+      <!-- Pose Recommendation Card ABOVE Camera Screen -->
+      <div class="pose-card">
+        <div class="pose-info">
+          <div class="pose-emoji" id="poseEmoji">✌️</div>
+          <div>
+            <div class="pose-label">💡 Rekomendasi Pose Hari Ini</div>
+            <div class="pose-text" id="poseText">Peace Sign Sambil Kedip Satu Mata</div>
+          </div>
+        </div>
+        <button type="button" class="btn-mini" id="btnNextPose">🎲 Ganti Pose</button>
+      </div>
+
+      <!-- Clean Camera Viewport (No overlay controls inside) -->
+      <div class="camera-wrapper">
+        <video id="cameraVideo" class="mirrored" autoplay playsinline muted></video>
+        <div class="countdown-overlay" id="countdownOverlay">3</div>
+        <div class="flash-overlay" id="flashOverlay"></div>
+        <div class="camera-placeholder" id="cameraPlaceholder">
+          <div style="font-size:2.2rem;margin-bottom:8px;">📷</div>
+          <div style="font-weight:700;margin-bottom:8px;">Kamera Belum Aktif</div>
+          <button type="button" class="btn-primary" id="btnStartCam" style="padding:10px 18px;font-size:0.9rem;">Aktifkan Kamera</button>
+        </div>
+      </div>
+
+      <!-- Camera Tools BELOW Camera Screen (Switch Camera, Sound, Mirror) -->
+      <div class="camera-tools-bar">
+        <button type="button" class="tool-btn" id="btnSwitchCam">🔄 Ganti Kamera</button>
+        <button type="button" class="tool-btn active" id="btnToggleSound">🔊 Suara: Nyala</button>
+        <button type="button" class="tool-btn active" id="btnToggleMirror">🪞 Mirror: Nyala</button>
+      </div>
+
+      <!-- Shot Count & Timer Settings -->
+      <div class="settings-grid">
+        <div class="setting-box">
+          <label>Jumlah Foto Strip</label>
+          <div class="pill-group" id="shotCountGroup">
+            <button type="button" class="pill" data-shots="1">1</button>
+            <button type="button" class="pill" data-shots="2">2</button>
+            <button type="button" class="pill" data-shots="3">3</button>
+            <button type="button" class="pill active" data-shots="4">4</button>
+          </div>
+        </div>
+        <div class="setting-box">
+          <label>Timer Hitung Mundur</label>
+          <div class="pill-group" id="timerGroup">
+            <button type="button" class="pill active" data-timer="3">3 dtk</button>
+            <button type="button" class="pill" data-timer="5">5 dtk</button>
+            <button type="button" class="pill" data-timer="10">10 dtk</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera Filters -->
+      <div class="section-title">🎨 Filter Kamera</div>
+      <div class="filter-scroll" id="filterList"></div>
+
+      <!-- Main Capture & Surprise Buttons -->
+      <div class="action-row">
+        <button type="button" class="btn-primary" id="btnCapture">📸 Mulai Foto</button>
+        <button type="button" class="btn-surprise" id="btnSurprise">✨ Tish Surprise!</button>
+      </div>
+    </section>
+
+    <!-- RIGHT PANEL: PHOTO STRIP PREVIEW & DECORATION -->
+    <section class="panel">
+      <div class="strip-stage">
+        <div class="canvas-frame-wrap">
+          <canvas id="stripCanvas" width="420" height="1060"></canvas>
+        </div>
+        <div class="hint-drag">💡 Tips: Klik stiker di bawah untuk menambah, lalu geser langsung di atas foto!</div>
+      </div>
+
+      <!-- Frame Colors -->
+      <div class="section-title">🎀 Warna Bingkai</div>
+      <div class="color-row" id="colorList"></div>
+
+      <!-- Frame Patterns -->
+      <div class="section-title">🌸 Motif Bingkai</div>
+      <div class="pattern-row" id="patternList"></div>
+
+      <!-- Stickers -->
+      <div class="section-title">🧸 Stiker Lucu (Klik untuk Tambah)</div>
+      <div class="sticker-row" id="stickerList"></div>
+
+      <!-- Custom Caption -->
+      <div class="section-title">✍️ Teks Bawah Strip</div>
+      <input type="text" class="caption-input" id="captionInput" value="Potobooth Tish ✨" maxlength="32" placeholder="Tulis caption lucu...">
+
+      <!-- Download Buttons -->
+      <div class="download-row">
+        <button type="button" class="btn-dl btn-png" id="btnDownloadPng">⬇️ Simpan Foto (PNG)</button>
+        <button type="button" class="btn-dl btn-gif" id="btnMakeGif">🎞️ Buat GIF HD</button>
+      </div>
+
+      <!-- Fast HD GIF Progress & Preview Box -->
+      <div class="gif-box" id="gifBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="gifStatusText" style="font-size:0.86rem;color:#0e6251;">Memproses GIF HD... 0%</strong>
+          <button type="button" class="btn-mini" id="btnCancelGif" style="border-color:#e74c3c;color:#c0392b;padding:4px 9px;">✖ Batal</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="gifProgressFill"></div>
+        </div>
+        <div class="gif-preview-wrap" id="gifPreviewWrap" style="display:none;">
+          <img id="gifPreviewImg" alt="Pratinjau GIF Potobooth Tish">
+          <div style="margin-top:8px;">
+            <a id="btnSaveGifLink" download="potobooth-tish.gif" class="btn-dl btn-gif" style="display:inline-block;text-decoration:none;padding:9px 16px;">⬇️ Unduh GIF HD Sekarang</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CUSTOMER FEEDBACK & COLLABORATION TABLE (WHATSAPP) -->
+  <section class="feedback-section">
+    <div class="feedback-header">
+      <h2>💌 Kotak Saran &amp; Kerja Sama (WhatsApp)</h2>
+      <p>Punya ide fitur baru, masukan tampilan, atau mau ajak kerja sama? Isi tabel di bawah ini, lalu langsung terkirim ke WhatsApp <strong>0813-7950-1973</strong>!</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="wa-table">
+        <tbody>
+          <tr>
+            <th>👤 Nama Pengunjung</th>
+            <td><input type="text" id="waName" class="table-input" placeholder="Masukkan nama kamu..."></td>
+          </tr>
+          <tr>
+            <th>📌 Kategori Pesan</th>
+            <td>
+              <select id="waTopic" class="table-select">
+                <option value="Saran & Masukan Fitur">💡 Saran &amp; Masukan Fitur</option>
+                <option value="Kerja Sama / Kolaborasi">🤝 Kerja Sama / Kolaborasi</option>
+                <option value="Request Bingkai / Stiker">🎨 Request Bingkai / Stiker Baru</option>
+                <option value="Laporan Bug / Kendala">🛠️ Laporan Kendala Teknis</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <th>📝 Isi Saran / Pesan</th>
+            <td><textarea id="waMessage" class="table-textarea" placeholder="Ketik saran, ide, atau detail kerja sama kamu di sini..."></textarea></td>
+          </tr>
+          <tr>
+            <th>📱 Kontak Admin WA</th>
+            <td><strong>0813-7950-1973</strong> (Potobooth Tish Official)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <button type="button" class="btn-wa-send" id="btnSendWa">💬 Kirim Saran / Kerja Sama ke WhatsApp</button>
+  </section>
+
+  <footer>
+    Dibuat dengan 💖 oleh <strong>Potobooth Tish</strong> • Bagikan hasil fotomu &amp; ajak teman-temanmu main ke sini!
+  </footer>
+
+</div>
+
+<script>
+(() => {
+  // ===== DATA =====
+  const POSES = [
+    { emoji: '✌️', text: 'Peace Sign Sambil Kedip Satu Mata' },
+    { emoji: '🫶', text: 'Bentuk Hati Pakai Dua Tangan' },
+    { emoji: 'cat', icon: '🐱', text: 'Pose Cakar Kucing Gemas (Meow!)' },
+    { emoji: '😎', text: 'Gaya Cool Tatap Samping Tanpa Senyum' },
+    { emoji: 'cheek', icon: '🥰', text: 'Topang Dagu Dua Tangan Ala Bunga Mekar' },
+    { emoji: 'salute', icon: '🫡', text: 'Hormat Lucu Sambil Miringkan Kepala' },
+    { emoji: 'duck', icon: '😗', text: 'Duck Face Imut + Jari V di Pipi' },
+    { emoji: 'star', icon: '🤩', text: 'Ekspresi Kaget Bahagia Lihat Kamera' },
+    { emoji: 'finger', icon: '🫰', text: 'Finger Heart Korea di Dekat Dagu' },
+    { emoji: 'silly', icon: '😜', text: 'Melet Lucu + Gaya Bebas Paling Gokil' }
+  ];
+
+  const FILTERS = [
+    { name: 'Normal', css: 'none' },
+    { name: 'Soft Pink', css: 'brightness(1.06) contrast(0.96) saturate(1.15) sepia(0.12)' },
+    { name: 'Peach Glow', css: 'brightness(1.08) contrast(1.02) saturate(1.25) hue-rotate(-8deg)' },
+    { name: 'Vintage Film', css: 'contrast(1.08) brightness(0.98) sepia(0.28) saturate(0.9)' },
+    { name: 'B&W Klasik', css: 'grayscale(1) contrast(1.18) brightness(1.04)' },
+    { name: 'Dreamy Pastel', css: 'brightness(1.1) contrast(0.9) saturate(1.1)' },
+    { name: 'Cool Blue', css: 'brightness(1.04) saturate(1.1) hue-rotate(14deg)' },
+    { name: 'Warm Sunset', css: 'brightness(1.05) saturate(1.3) sepia(0.2)' }
+  ];
+
+  const COLORS = [
+    { name: 'Putih Susu', bg: '#ffffff', text: '#3d2c3e', accent: '#ff6b9d' },
+    { name: 'Pink Pastel', bg: '#ffd6e7', text: '#5c233c', accent: '#e84e82' },
+    { name: 'Lilac Ungu', bg: '#e8dcff', text: '#3b2667', accent: '#7c4dff' },
+    { name: 'Mint Segar', bg: '#d4f7ee', text: '#164a41', accent: '#00a884' },
+    { name: 'Krem Hangat', bg: '#fff3d6', text: '#573d1c', accent: '#e67e22' },
+    { name: 'Sky Blue', bg: '#d8f0ff', text: '#1b3b5a', accent: '#0984e3' },
+    { name: 'Hitam Elegan', bg: '#1e1b24', text: '#ffffff', accent: '#ff7eb3' }
+  ];
+
+  const PATTERNS = [
+    { id: 'solid', label: 'Polos' },
+    { id: 'dots', label: 'Polkadot' },
+    { id: 'hearts', label: 'Hujan Hati' },
+    { id: 'stars', label: 'Bintang' },
+    { id: 'grid', label: 'Kotak Picnic' }
+  ];
+
+  const STICKERS = ['💖', '✨', '🎀', '🧸', '🌸', '🍓', '👑', '🦋', '🐱', '🌈'];
+
+  // ===== STATE =====
+  let stream = null;
+  let facingMode = 'user';
+  let isMirrored = true;
+  let soundEnabled = true;
+  let shotCount = 4;
+  let timerSeconds = 3;
+  let activeFilter = FILTERS[0];
+  let activeColor = COLORS[0];
+  let activePattern = 'solid';
+  let capturedPhotos = []; // Array of HTMLCanvasElement
+  let placedStickers = []; // { char, x, y, size }
+  let draggingStickerIdx = -1;
+  let dragOffset = { x: 0, y: 0 };
+  let isCapturing = false;
+  let gifCancelled = false;
+  let currentPoseIdx = 0;
+
+  // ===== ELEMENTS =====
+  const video = document.getElementById('cameraVideo');
+  const placeholder = document.getElementById('cameraPlaceholder');
+  const countdownEl = document.getElementById('countdownOverlay');
+  const flashEl = document.getElementById('flashOverlay');
+  const stripCanvas = document.getElementById('stripCanvas');
+  const ctx = stripCanvas.getContext('2d');
+
+  // ===== AUDIO (Web Audio API) =====
+  let audioCtx = null;
+  function playTone(freq, duration = 0.12, type = 'sine') {
+    if (!soundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  function playShutter() {
+    playTone(880, 0.06, 'triangle');
+    setTimeout(() => playTone(520, 0.09, 'sine'), 55);
+  }
+
+  // ===== CAMERA =====
+  async function startCamera() {
+    try {
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+      }
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+        audio: false
+      });
+      video.srcObject = stream;
+      placeholder.style.display = 'none';
+    } catch (err) {
+      alert('Tidak dapat mengakses kamera. Pastikan izin kamera diizinkan pada browser.');
+    }
+  }
+
+  document.getElementById('btnStartCam').addEventListener('click', startCamera);
+
+  document.getElementById('btnSwitchCam').addEventListener('click', () => {
+    facingMode = facingMode === 'user' ? 'environment' : 'user';
+    isMirrored = facingMode === 'user';
+    updateMirrorUI();
+    startCamera();
+  });
+
+  function updateMirrorUI() {
+    const btn = document.getElementById('btnToggleMirror');
+    if (isMirrored) {
+      video.classList.add('mirrored');
+      btn.classList.add('active');
+      btn.textContent = '🪞 Mirror: Nyala';
+    } else {
+      video.classList.remove('mirrored');
+      btn.classList.remove('active');
+      btn.textContent = '🪞 Mirror: Mati';
+    }
+  }
+
+  document.getElementById('btnToggleMirror').addEventListener('click', () => {
+    isMirrored = !isMirrored;
+    updateMirrorUI();
+  });
+
+  document.getElementById('btnToggleSound').addEventListener('click', (e) => {
+    soundEnabled = !soundEnabled;
+    e.currentTarget.classList.toggle('active', soundEnabled);
+    e.currentTarget.textContent = soundEnabled ? '🔊 Suara: Nyala' : '🔇 Suara: Mati';
+    if (soundEnabled) playTone(660, 0.1);
+  });
+
+  // ===== POSE RECOMMENDATION =====
+  function setPose(idx) {
+    currentPoseIdx = idx % POSES.length;
+    const p = POSES[currentPoseIdx];
+    document.getElementById('poseEmoji').textContent = p.icon || p.emoji;
+    document.getElementById('poseText').textContent = p.text;
+  }
+
+  document.getElementById('btnNextPose').addEventListener('click', () => {
+    let next = Math.floor(Math.random() * POSES.length);
+    if (next === currentPoseIdx) next = (currentPoseIdx + 1) % POSES.length;
+    setPose(next);
+    playTone(740, 0.08);
+  });
+
+  // ===== UI BUILDERS =====
+  const filterListEl = document.getElementById('filterList');
+  FILTERS.forEach((f, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'filter-chip' + (i === 0 ? ' active' : '');
+    btn.textContent = f.name;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = f;
+      video.style.filter = f.css;
+    });
+    filterListEl.appendChild(btn);
+  });
+
+  const colorListEl = document.getElementById('colorList');
+  COLORS.forEach((c, i) => {
+    const sw = document.createElement('button');
+    sw.type = 'button';
+    sw.className = 'swatch' + (i === 0 ? ' active' : '');
+    sw.style.background = c.bg;
+    sw.title = c.name;
+    sw.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      sw.classList.add('active');
+      activeColor = c;
+      renderStrip();
+    });
+    colorListEl.appendChild(sw);
+  });
+
+  const patternListEl = document.getElementById('patternList');
+  PATTERNS.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pat-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = p.label;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activePattern = p.id;
+      renderStrip();
+    });
+    patternListEl.appendChild(btn);
+  });
+
+  const stickerListEl = document.getElementById('stickerList');
+  STICKERS.forEach(s => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'stk-btn';
+    btn.textContent = s;
+    btn.addEventListener('click', () => {
+      placedStickers.push({
+        char: s,
+        x: stripCanvas.width / 2 + (Math.random() * 60 - 30),
+        y: stripCanvas.height / 2 + (Math.random() * 60 - 30),
+        size: 46
+      });
+      renderStrip();
+    });
+    stickerListEl.appendChild(btn);
+  });
+
+  document.getElementById('shotCountGroup').addEventListener('click', (e) => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    document.querySelectorAll('#shotCountGroup .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    shotCount = parseInt(btn.dataset.shots, 10);
+    renderStrip();
+  });
+
+  document.getElementById('timerGroup').addEventListener('click', (e) => {
+    const btn = e.target.closest('.pill');
+    if (!btn) return;
+    document.querySelectorAll('#timerGroup .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    timerSeconds = parseInt(btn.dataset.timer, 10);
+  });
+
+  document.getElementById('captionInput').addEventListener('input', renderStrip);
+
+  // ===== TISH SURPRISE! =====
+  document.getElementById('btnSurprise').addEventListener('click', () => {
+    // Random filter
+    const fIdx = Math.floor(Math.random() * FILTERS.length);
+    activeFilter = FILTERS[fIdx];
+    video.style.filter = activeFilter.css;
+    document.querySelectorAll('.filter-chip').forEach((c, idx) => c.classList.toggle('active', idx === fIdx));
+
+    // Random color
+    const cIdx = Math.floor(Math.random() * COLORS.length);
+    activeColor = COLORS[cIdx];
+    document.querySelectorAll('.swatch').forEach((s, idx) => s.classList.toggle('active', idx === cIdx));
+
+    // Random pattern
+    const pIdx = Math.floor(Math.random() * PATTERNS.length);
+    activePattern = PATTERNS[pIdx].id;
+    document.querySelectorAll('.pat-btn').forEach((b, idx) => b.classList.toggle('active', idx === pIdx));
+
+    // Random pose
+    setPose(Math.floor(Math.random() * POSES.length));
+
+    // Add 2 cute random stickers
+    placedStickers = [];
+    for (let i = 0; i < 2; i++) {
+      const stk = STICKERS[Math.floor(Math.random() * STICKERS.length)];
+      placedStickers.push({
+        char: stk,
+        x: i === 0 ? 55 : stripCanvas.width - 55,
+        y: 120 + i * 240,
+        size: 46
+      });
+    }
+    playTone(587, 0.08);
+    setTimeout(() => playTone(880, 0.12), 80);
+    renderStrip();
+  });
+
+  // ===== CAPTURE SEQUENCE =====
+  function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+  function snapFrame() {
+    const off = document.createElement('canvas');
+    off.width = 640;
+    off.height = 480;
+    const octx = off.getContext('2d');
+    octx.filter = activeFilter.css;
+
+    const vw = video.videoWidth || 640;
+    const vh = video.videoHeight || 480;
+    const targetRatio = 4 / 3;
+    let sx = 0, sy = 0, sw = vw, sh = vh;
+    if (vw / vh > targetRatio) {
+      sw = vh * targetRatio;
+      sx = (vw - sw) / 2;
+    } else {
+      sh = vw / targetRatio;
+      sy = (vh - sh) / 2;
+    }
+
+    octx.save();
+    if (isMirrored) {
+      octx.translate(off.width, 0);
+      octx.scale(-1, 1);
+    }
+    octx.drawImage(video, sx, sy, sw, sh, 0, 0, off.width, off.height);
+    octx.restore();
+    return off;
+  }
+
+  document.getElementById('btnCapture').addEventListener('click', async () => {
+    if (isCapturing) return;
+    if (!stream) {
+      await startCamera();
+      if (!stream) return;
+    }
+    isCapturing = true;
+    const btn = document.getElementById('btnCapture');
+    btn.disabled = true;
+    capturedPhotos = [];
+    renderStrip();
+
+    for (let s = 0; s < shotCount; s++) {
+      btn.textContent = `📸 Foto ${s + 1} dari ${shotCount}...`;
+      countdownEl.style.display = 'flex';
+      for (let t = timerSeconds; t >= 1; t--) {
+        countdownEl.textContent = t;
+        playTone(t === 1 ? 780 : 520, 0.1);
+        await sleep(1000);
+      }
+      countdownEl.style.display = 'none';
+
+      // Flash & Shutter
+      flashEl.style.opacity = '0.9';
+      playShutter();
+      capturedPhotos.push(snapFrame());
+      renderStrip();
+      await sleep(140);
+      flashEl.style.opacity = '0';
+      if (s < shotCount - 1) await sleep(500);
+    }
+
+    btn.disabled = false;
+    btn.textContent = '📸 Foto Ulang';
+    isCapturing = false;
+  });
+
+  // ===== STRIP RENDERER =====
+  function drawPattern(c, w, h) {
+    c.save();
+    c.fillStyle = activeColor.accent;
+    c.globalAlpha = 0.16;
+    if (activePattern === 'dots') {
+      for (let y = 16; y < h; y += 34) {
+        for (let x = 16; x < w; x += 34) {
+          c.beginPath();
+          c.arc(x + (y % 68 === 0 ? 17 : 0), y, 5, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+    } else if (activePattern === 'grid') {
+      c.strokeStyle = activeColor.accent;
+      c.lineWidth = 2;
+      for (let x = 0; x < w; x += 28) {
+        c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke();
+      }
+      for (let y = 0; y < h; y += 28) {
+        c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke();
+      }
+    } else if (activePattern === 'hearts' || activePattern === 'stars') {
+      c.globalAlpha = 0.25;
+      c.font = '18px sans-serif';
+      const symbol = activePattern === 'hearts' ? '♥' : '★';
+      for (let y = 26; y < h; y += 46) {
+        for (let x = 20; x < w; x += 46) {
+          c.fillText(symbol, x + (y % 92 === 0 ? 22 : 0), y);
+        }
+      }
+    }
+    c.restore();
+  }
+
+  function renderStrip() {
+    const pad = 22;
+    const gap = 16;
+    const headerH = 56;
+    const footerH = 74;
+    const slotW = 376;
+    const slotH = 282;
+
+    const totalW = slotW + pad * 2;
+    const totalH = headerH + shotCount * slotH + (shotCount - 1) * gap + footerH;
+
+    stripCanvas.width = totalW;
+    stripCanvas.height = totalH;
+
+    // Background & Pattern
+    ctx.fillStyle = activeColor.bg;
+    ctx.fillRect(0, 0, totalW, totalH);
+    drawPattern(ctx, totalW, totalH);
+
+    // Header Title
+    ctx.fillStyle = activeColor.accent;
+    ctx.font = 'bold 20px "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('✨ POTOBOOTH TISH ✨', totalW / 2, 36);
+
+    // Slots
+    for (let i = 0; i < shotCount; i++) {
+      const y = headerH + i * (slotH + gap);
+      ctx.fillStyle = '#f3e7ee';
+      ctx.fillRect(pad, y, slotW, slotH);
+
+      if (capturedPhotos[i]) {
+        ctx.drawImage(capturedPhotos[i], pad, y, slotW, slotH);
+      } else {
+        ctx.fillStyle = '#b89fb0';
+        ctx.font = '600 16px "Segoe UI", sans-serif';
+        ctx.fillText(`Slot Foto #${i + 1}`, totalW / 2, y + slotH / 2);
+      }
+
+      ctx.strokeStyle = activeColor.accent;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(pad, y, slotW, slotH);
+    }
+
+    // Footer Caption & Date
+    const cap = document.getElementById('captionInput').value.trim() || 'Potobooth Tish ✨';
+    const footY = headerH + shotCount * (slotH + gap) - gap + 34;
+    ctx.fillStyle = activeColor.text;
+    ctx.font = 'bold 19px "Segoe UI", sans-serif';
+    ctx.fillText(cap, totalW / 2, footY);
+
+    const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    ctx.fillStyle = activeColor.accent;
+    ctx.font = '600 12px "Segoe UI", sans-serif';
+    ctx.fillText(`${today} • Potobooth Tish`, totalW / 2, footY + 22);
+
+    // Placed Stickers
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    placedStickers.forEach(st => {
+      ctx.font = `${st.size}px sans-serif`;
+      ctx.fillText(st.char, st.x, st.y);
+    });
+    ctx.textBaseline = 'alphabetic';
+  }
+
+  // ===== DRAG & DROP STICKERS ON CANVAS =====
+  function getCanvasCoords(e) {
+    const rect = stripCanvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (clientX - rect.left) * (stripCanvas.width / rect.width),
+      y: (clientY - rect.top) * (stripCanvas.height / rect.height)
+    };
+  }
+
+  function onPointerDown(e) {
+    const pos = getCanvasCoords(e);
+    for (let i = placedStickers.length - 1; i >= 0; i--) {
+      const st = placedStickers[i];
+      if (Math.hypot(pos.x - st.x, pos.y - st.y) < st.size * 0.7) {
+        draggingStickerIdx = i;
+        dragOffset = { x: pos.x - st.x, y: pos.y - st.y };
+        e.preventDefault();
+        return;
+      }
+    }
+  }
+
+  function onPointerMove(e) {
+    if (draggingStickerIdx < 0) return;
+    const pos = getCanvasCoords(e);
+    placedStickers[draggingStickerIdx].x = pos.x - dragOffset.x;
+    placedStickers[draggingStickerIdx].y = pos.y - dragOffset.y;
+    renderStrip();
+    e.preventDefault();
+  }
+
+  function onPointerUp() {
+    draggingStickerIdx = -1;
+  }
+
+  stripCanvas.addEventListener('mousedown', onPointerDown);
+  window.addEventListener('mousemove', onPointerMove);
+  window.addEventListener('mouseup', onPointerUp);
+  stripCanvas.addEventListener('touchstart', onPointerDown, { passive: false });
+  window.addEventListener('touchmove', onPointerMove, { passive: false });
+  window.addEventListener('touchend', onPointerUp);
+
+  // ===== DOWNLOAD PNG =====
+  document.getElementById('btnDownloadPng').addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = 'potobooth-tish.png';
+    link.href = stripCanvas.toDataURL('image/png');
+    link.click();
+  });
+
+  // ===== FAST HD GIF ENCODER (Pure JS LZW with Auto Compression & Progress) =====
+  function encodeGifFrameLZW(indexedPixels, minCodeSize) {
+    const clearCode = 1 << minCodeSize;
+    const endCode = clearCode + 1;
+    let codeSize = minCodeSize + 1;
+    let nextCode = endCode + 1;
+    let dict = new Map();
+
+    const bytes = [];
+    let bitBuf = 0;
+    let bitCount = 0;
+
+    function writeBits(code, size) {
+      bitBuf |= (code << bitCount);
+      bitCount += size;
+      while (bitCount >= 8) {
+        bytes.push(bitBuf & 0xff);
+        bitBuf >>= 8;
+        bitCount -= 8;
+      }
+    }
+
+    writeBits(clearCode, codeSize);
+    let prefix = indexedPixels[0];
+
+    for (let i = 1; i < indexedPixels.length; i++) {
+      const k = indexedPixels[i];
+      const key = (prefix << 8) | k;
+      if (dict.has(key)) {
+        prefix = dict.get(key);
+      } else {
+        writeBits(prefix, codeSize);
+        if (nextCode < 4096) {
+          dict.set(key, nextCode++);
+          if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+        } else {
+          writeBits(clearCode, codeSize);
+          dict.clear();
+          codeSize = minCodeSize + 1;
+          nextCode = endCode + 1;
+        }
+        prefix = k;
+      }
+    }
+    writeBits(prefix, codeSize);
+    writeBits(endCode, codeSize);
+    if (bitCount > 0) bytes.push(bitBuf & 0xff);
+
+    const out = [minCodeSize];
+    for (let i = 0; i < bytes.length; i += 255) {
+      const chunk = bytes.slice(i, i + 255);
+      out.push(chunk.length, ...chunk);
+    }
+    out.push(0);
+    return out;
+  }
+
+  document.getElementById('btnCancelGif').addEventListener('click', () => {
+    gifCancelled = true;
+    document.getElementById('gifBox').style.display = 'none';
+  });
+
+  document.getElementById('btnMakeGif').addEventListener('click', async () => {
+    if (capturedPhotos.length === 0) {
+      alert('Ambil foto terlebih dahulu sebelum membuat GIF HD!');
+      return;
+    }
+    gifCancelled = false;
+    const gifBox = document.getElementById('gifBox');
+    const statusText = document.getElementById('gifStatusText');
+    const progressFill = document.getElementById('gifProgressFill');
+    const previewWrap = document.getElementById('gifPreviewWrap');
+
+    gifBox.style.display = 'block';
+    previewWrap.style.display = 'none';
+    progressFill.style.width = '5%';
+    statusText.textContent = 'Memproses GIF HD... 5%';
+
+    const gw = 480;
+    const gh = 390;
+    const frameCanvas = document.createElement('canvas');
+    frameCanvas.width = gw;
+    frameCanvas.height = gh;
+    const fctx = frameCanvas.getContext('2d');
+
+    // Build 216-color web-safe palette (auto-compressed lightweight)
+    const palette = [];
+    const levels = [0, 51, 102, 153, 204, 255];
+    for (let r of levels) for (let g of levels) for (let b of levels) palette.push(r, g, b);
+    while (palette.length < 256 * 3) palette.push(255, 255, 255);
+
+    const gifBytes = [
+      0x47,0x49,0x46,0x38,0x39,0x61,
+      gw & 0xff, (gw >> 8) & 0xff,
+      gh & 0xff, (gh >> 8) & 0xff,
+      0xF7, 0x00, 0x00,
+      ...palette,
+      0x21, 0xFF, 0x0B,
+      0x4E,0x45,0x54,0x53,0x43,0x41,0x50,0x45,0x32,0x2E,0x30,
+      0x03, 0x01, 0x00, 0x00, 0x00
+    ];
+
+    const totalFrames = capturedPhotos.length;
+    for (let idx = 0; idx < totalFrames; idx++) {
+      if (gifCancelled) return;
+      await sleep(20);
+
+      // Render framed HD GIF slide
+      fctx.fillStyle = activeColor.bg;
+      fctx.fillRect(0, 0, gw, gh);
+      fctx.drawImage(capturedPhotos[idx], 16, 16, gw - 32, gh - 64);
+      fctx.strokeStyle = activeColor.accent;
+      fctx.lineWidth = 3;
+      fctx.strokeRect(16, 16, gw - 32, gh - 64);
+
+      fctx.fillStyle = activeColor.text;
+      fctx.font = 'bold 16px "Segoe UI", sans-serif';
+      fctx.textAlign = 'center';
+      fctx.fillText(`Potobooth Tish ✨ (${idx + 1}/${totalFrames})`, gw / 2, gh - 18);
+
+      const imgData = fctx.getImageData(0, 0, gw, gh).data;
+      const indexed = new Uint8Array(gw * gh);
+      for (let p = 0, j = 0; p < imgData.length; p += 4, j++) {
+        const r = Math.round(imgData[p] / 51);
+        const g = Math.round(imgData[p + 1] / 51);
+        const b = Math.round(imgData[p + 2] / 51);
+        indexed[j] = r * 36 + g * 6 + b;
+      }
+
+      // Graphic Control Extension (450ms delay)
+      gifBytes.push(0x21, 0xF9, 0x04, 0x00, 45, 0, 0x00, 0x00);
+      // Image Descriptor
+      gifBytes.push(0x2C, 0, 0, 0, 0, gw & 0xff, (gw >> 8) & 0xff, gh & 0xff, (gh >> 8) & 0xff, 0x00);
+      gifBytes.push(...encodeGifFrameLZW(indexed, 8));
+
+      const pct = Math.round(((idx + 1) / totalFrames) * 95);
+      progressFill.style.width = pct + '%';
+      statusText.textContent = `Memproses GIF HD... ${pct}%`;
+    }
+
+    if (gifCancelled) return;
+    gifBytes.push(0x3B);
+    const blob = new Blob([new Uint8Array(gifBytes)], { type: 'image/gif' });
+    const url = URL.createObjectURL(blob);
+
+    progressFill.style.width = '100%';
+    statusText.textContent = `Selesai! GIF HD Siap (${Math.round(blob.size / 1024)} KB) ✨`;
+    document.getElementById('gifPreviewImg').src = url;
+    document.getElementById('btnSaveGifLink').href = url;
+    previewWrap.style.display = 'block';
+  });
+
+  // ===== WHATSAPP FEEDBACK TABLE SUBMIT =====
+  document.getElementById('btnSendWa').addEventListener('click', () => {
+    const name = document.getElementById('waName').value.trim() || 'Pengunjung Potobooth Tish';
+    const topic = document.getElementById('waTopic').value;
+    const msg = document.getElementById('waMessage').value.trim();
+    if (!msg) {
+      alert('Silakan ketik saran atau pesan kerja sama terlebih dahulu di tabel ya!');
+      document.getElementById('waMessage').focus();
+      return;
+    }
+    const text = `Halo Admin *Potobooth Tish*! ✨
+
+*Nama:* ${name}
+*Kategori:* ${topic}
+*Pesan / Saran:*
+${msg}`;
+    const waUrl = `https://wa.me/6281379501973?text=${encodeURIComponent(text)}`;
+    window.open(waUrl, '_blank');
+  });
+
+  // Initial render
+  setPose(0);
+  renderStrip();
+})();
+</script>
+</body>
+</html>
