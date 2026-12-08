@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Potobooth Tish — Studio Foto & GIF HD Online Gratis</title>
+    <style>
+        :root {
+            --bg-main: #fff8f6;
+            --bg-card: #ffffff;
+            --primary: #ff5e7e;
+            --primary-dark: #e04363;
+            --secondary: #ffbe0b;
+            --accent: #3a86ff;
+            --text-dark: #22223b;
+            --text-muted: #6c757d;
+            --border: #f0e6ef;
+            --shadow: 0 12px 32px rgba(255, 94, 126, 0.12);
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 248, 246, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(255, 94, 126, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #fff;
+            color: var(--text-dark);
+            border: 2px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 70px 5% 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ffe5ec;
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.15;
+            font-weight: 900;
+            margin-bottom: 18px;
+            color: var(--text-dark);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            max-width: 540px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 28px;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 1.3rem;
+            color: var(--text-dark);
+        }
+
+        .stat-item span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Hero Visual Mockup */
+        .hero-preview {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .strip-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .mock-strip {
+            background: #fff0f3;
+            padding: 12px;
+            border-radius: 16px;
+            border: 2px dashed #ffb3c6;
+            text-align: center;
+        }
+
+        .mock-strip.dark {
+            background: #22223b;
+            border-color: #4a4e69;
+            color: #fff;
+        }
+
+        .mock-frame {
+            height: 85px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: linear-gradient(135deg, #ffd6e0, #ffef9f);
+        }
+
+        .mock-strip.dark .mock-frame {
+            background: linear-gradient(135deg, #3a86ff, #8338ec);
+        }
+
+        /* Features Section */
+        .section {
+            padding: 70px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 48px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            padding: 28px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: #ffe5ec;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* How it works */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            padding: 24px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .step-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        /* Photobooth App Section */
+        #studio {
+            background: #fff;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 60px 5%;
+        }
+
+        .studio-container {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .studio-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .camera-box {
+            background: #1a1a2e;
+            border-radius: 24px;
+            padding: 20px;
+            color: #fff;
+            box-shadow: var(--shadow);
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #0f0f1a;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        video, #liveCanvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #liveCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            cursor: grab;
+        }
+
+        #liveCanvas:active {
+            cursor: grabbing;
+        }
+
+        .countdown-overlay {
+            position: absolute;
+            font-size: 6rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 4px 24px rgba(0, 0, 0, 0.7);
+            pointer-events: none;
+            display: none;
+            z-index: 10;
+        }
+
+        .flash-overlay {
+            position: absolute;
+            inset: 0;
+            background: #fff;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.15s ease-out;
+            z-index: 15;
+        }
+
+        .controls-bar {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        select, input[type="text"], input[type="color"] {
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+            background: #fff;
+            color: var(--text-dark);
+        }
+
+        .panel-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .panel-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .pill-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pill-btn {
+            padding: 8px 14px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: #fff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .pill-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .sticker-btn {
+            font-size: 1.5rem;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s;
+        }
+
+        .sticker-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--primary);
+        }
+
+        /* Results Section */
+        .results-area {
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 2px dashed var(--border);
+            display: none;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .result-box {
+            background: var(--bg-main);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .result-box img, .result-box canvas {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .helper-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 5%;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero, .studio-layout {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .nav-links a:not(.btn) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="#" class="logo">📸 Potobooth Tish</a>
+        <div class="nav-links">
+            <a href="#fitur">Fitur Unggulan</a>
+            <a href="#cara-pakai">Cara Pakai</a>
+            <a href="#studio" class="btn btn-primary">Mulai Foto Sekarang</a>
+        </div>
+    </nav>
+
+    <!-- Hero Landing Section -->
+    <header class="hero">
+        <div>
+            <span class="badge">✨ 100% Gratis • Tanpa Aplikasi • Kualitas HD</span>
+            <h1>Abadikan Momen Seru di <span>Potobooth Tish</span></h1>
+            <p>Studio foto online modern untuk semua orang. Ambil photo strip estetik, tambahkan stiker lucu otomatis maupun manual, dan unduh animasi GIF beresolusi tinggi langsung dari browser Anda.</p>
+            <div class="hero-actions">
+                <a href="#studio" class="btn btn-primary">🎥 Buka Studio Foto</a>
+                <a href="#fitur" class="btn btn-secondary">Lihat Fitur</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <strong>HD Crisp</strong>
+                    <span>GIF & Strip Jernih</span>
+                </div>
+                <div class="stat-item">
+                    <strong>Auto & Manual</strong>
+                    <span>Stiker Interaktif</span>
+                </div>
+                <div class="stat-item">
+                    <strong>Privasi Aman</strong>
+                    <span>Diproses di Perangkat</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-preview">
+            <div class="strip-showcase">
+                <div class="mock-strip">
+                    <div class="mock-frame">🥳✌️</div>
+                    <div class="mock-frame">💖😎</div>
+                    <div class="mock-frame">🌸✨</div>
+                    <small style="font-weight:700; color:#e04363;">POTOBOOTH TISH • 2026</small>
+                </div>
+                <div class="mock-strip dark">
+                    <div class="mock-frame">🐱👑</div>
+                    <div class="mock-frame">🔥🎸</div>
+                    <div class="mock-frame">🌙⭐</div>
+                    <small style="font-weight:700; color:#ffbe0b;">MIDNIGHT EDITION</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section id="fitur" class="section">
+        <div class="section-header">
+            <h2>Kenapa Pakai Potobooth Tish?</h2>
+            <p>Dirancang agar siapa saja bisa membuat kenangan digital yang tajam, ekspresif, dan siap dibagikan ke media sosial.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Stiker Otomatis & Manual</h3>
+                <p>Aktifkan stiker otomatis sesuai tema filter, atau pilih stiker favorit lalu geser dan atur ukurannya langsung di layar kamera.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎞️</div>
+                <h3>GIF Super Jernih (HD)</h3>
+                <p>Menggunakan pemrosesan warna presisi tinggi dan resolusi tajam agar hasil animasi bergerak tidak pecah atau berbintik.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🖼️</div>
+                <h3>Kustomisasi Frame & Teks</h3>
+                <p>Pilih warna bingkai photo strip, tambahkan judul acara atau tanggal, serta atur jumlah jepretan (3 atau 4 pose).</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>100% Privat & Cepat</h3>
+                <p>Semua foto dan GIF diproses langsung di browser perangkat Anda tanpa diunggah ke server mana pun.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="cara-pakai" class="section" style="padding-top: 10px;">
+        <div class="section-header">
+            <h2>Cara Mudah Mulai Berfoto</h2>
+            <p>Hanya butuh 4 langkah singkat untuk mendapatkan photo strip dan GIF HD Anda.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <h3>Nyalakan Kamera</h3>
+                <p>Klik tombol <strong>Nyalakan Kamera</strong> dan izinkan akses kamera pada browser Anda.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <h3>Pilih Filter & Stiker</h3>
+                <p>Coba berbagai filter warna dan aktifkan stiker otomatis atau tempel stiker secara manual.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <h3>Mulai Sesi Foto</h3>
+                <p>Tekan tombol <strong>Mulai Jepret</strong> dan bergayalah sesuai hitungan mundur otomatis.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <h3>Unduh Strip & GIF HD</h3>
+                <p>Simpan hasil photo strip PNG dan animasi GIF HD langsung ke galeri HP atau laptop Anda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Studio -->
+    <section id="studio">
+        <div class="studio-container">
+            <div class="section-header" style="margin-bottom: 32px;">
+                <h2>Studio Potobooth Tish</h2>
+                <p>Atur gaya Anda, geser stiker langsung di layar kamera, lalu mulai sesi foto!</p>
+            </div>
+
+            <div class="studio-layout">
+                <!-- Left: Camera & Live Canvas -->
+                <div class="camera-box">
+                    <div class="video-wrapper">
+                        <video id="video" autoplay playsinline muted style="display:none;"></video>
+                        <canvas id="liveCanvas" width="800" height="600"></canvas>
+                        <div id="countdown" class="countdown-overlay">3</div>
+                        <div id="flash" class="flash-overlay"></div>
+                    </div>
+
+                    <div class="controls-bar">
+                        <div class="control-group">
+                            <button id="btnStartCam" class="btn btn-secondary">📷 Nyalakan Kamera</button>
+                            <button id="btnMirror" class="btn btn-secondary" title="Balikkan arah kamera">🪞 Mirror: ON</button>
+                        </div>
+                        <div class="control-group">
+                            <select id="poseCount">
+                                <option value="3">3 Pose</option>
+                                <option value="4" selected>4 Pose</option>
+                            </select>
+                            <select id="timerSec">
+                                <option value="2">Timer 2d</option>
+                                <option value="3" selected>Timer 3d</option>
+                                <option value="5">Timer 5d</option>
+                            </select>
+                            <button id="btnCapture" class="btn btn-primary" disabled>📸 Mulai Jepret!</button>
+                        </div>
+                    </div>
+                    <p class="helper-text" style="color:#adb5bd; margin-top:10px;">
+                        💡 Tip: Klik & geser stiker langsung di layar kamera. Gunakan tombol <strong>Hapus Stiker</strong> jika ingin membersihkan layar.
+                    </p>
+                </div>
+
+                <!-- Right: Customization Panels -->
+                <div>
+                    <!-- Filters -->
+                    <div class="panel-card">
+                        <h3>🎨 Filter Warna</h3>
+                        <div class="pill-grid" id="filterOptions">
+                            <button class="pill-btn active" data-filter="none">Normal</button>
+                            <button class="pill-btn" data-filter="bright">Cerah Glow</button>
+                            <button class="pill-btn" data-filter="vintage">Vintage Warm</button>
+                            <button class="pill-btn" data-filter="bw">Klasik B&W</button>
+                            <button class="pill-btn" data-filter="pinky">Soft Pink</button>
+                            <button class="pill-btn" data-filter="cool">Cool Tone</button>
+                        </div>
+                    </div>
+
+                    <!-- Stickers Auto & Manual -->
+                    <div class="panel-card">
+                        <h3>
+                            <span>🧸 Stiker Lucu</span>
+                            <label style="font-size:0.85rem; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px;">
+                                <input type="checkbox" id="autoStickerToggle" checked> Stiker Otomatis
+                            </label>
+                        </h3>
+                        <p class="helper-text" style="margin-bottom:10px;">
+                            Stiker otomatis menyesuaikan tema, atau klik stiker di bawah untuk menambah & menggesernya manual:
+                        </p>
+                        <div class="pill-grid" id="stickerPalette" style="margin-bottom:12px;">
+                            <button class="sticker-btn" data-sticker="👑">👑</button>
+                            <button class="sticker-btn" data-sticker="💖">💖</button>
+                            <button class="sticker-btn" data-sticker="✨">✨</button>
+                            <button class="sticker-btn" data-sticker="🎀">🎀</button>
+                            <button class="sticker-btn" data-sticker="😎">😎</button>
+                            <button class="sticker-btn" data-sticker="🐱">🐱</button>
+                            <button class="sticker-btn" data-sticker="🌸">🌸</button>
+                            <button class="sticker-btn" data-sticker="🔥">🔥</button>
+                            <button class="sticker-btn" data-sticker="🥳">🥳</button>
+                            <button class="sticker-btn" data-sticker="🦋">🦋</button>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <label style="font-size:0.85rem;">Ukuran:</label>
+                            <input type="range" id="stickerSize" min="40" max="150" value="80" style="flex:1;">
+                            <button id="btnClearStickers" class="pill-btn">🗑️ Hapus Stiker</button>
+                        </div>
+                    </div>
+
+                    <!-- Frame Customization -->
+                    <div class="panel-card">
+                        <h3>🖼️ Desain Photo Strip</h3>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:10px;">
+                            <div>
+                                <label style="font-size:0.82rem; display:block; margin-bottom:4px;">Warna Bingkai</label>
+                                <input type="color" id="frameColor" value="#ffffff" style="width:100%; height:40px; padding:2px;">
+                            </div>
+                            <div>
+                                <label style="font-size:0.82rem; display:block; margin-bottom:4px;">Warna Teks</label>
+                                <input type="color" id="textColor" value="#22223b" style="width:100%; height:40px; padding:2px;">
+                            </div>
+                        </div>
+                        <input type="text" id="stripCaption" value="POTOBOOTH TISH ✨" placeholder="Tulis caption strip..." style="width:100%;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Area -->
+            <div id="resultsArea" class="results-area">
+                <div class="section-header" style="margin-bottom:20px;">
+                    <h2>🎉 Hasil Foto & GIF HD Anda Siap!</h2>
+                    <p>Unduh kedua format di bawah ini untuk disimpan atau dibagikan.</p>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-box">
+                        <h3 style="margin-bottom:12px;">Photo Strip (HD PNG)</h3>
+                        <canvas id="stripCanvas"></canvas>
+                        <br>
+                        <a id="downloadStrip" class="btn btn-primary" download="potobooth-tish-strip.png">⬇️ Unduh Photo Strip</a>
+                    </div>
+
+                    <div class="result-box">
+                        <h3 style="margin-bottom:12px;">Animasi GIF Jernih (HD)</h3>
+                        <div id="gifStatus" style="padding:20px; font-weight:600; color:var(--primary);">Menyiapkan GIF HD...</div>
+                        <img id="gifResult" alt="Hasil GIF HD" style="display:none;">
+                        <br>
+                        <a id="downloadGif" class="btn btn-primary" download="potobooth-tish-hd.gif" style="display:none;">⬇️ Unduh GIF HD</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Dibuat dengan ❤️ oleh <strong>Potobooth Tish</strong> • Semua proses berjalan lokal & aman di browser Anda.</p>
+    </footer>
+
+    <!-- Pure JS High-Quality GIF Encoder (Median-Cut / Octree-inspired 256-color palette per frame for crisp HD GIFs) -->
+    <script>
+        const video = document.getElementById('video');
+        const liveCanvas = document.getElementById('liveCanvas');
+        const ctx = liveCanvas.getContext('2d', { willReadFrequently: true });
+        const btnStartCam = document.getElementById('btnStartCam');
+        const btnMirror = document.getElementById('btnMirror');
+        const btnCapture = document.getElementById('btnCapture');
+        const countdownEl = document.getElementById('countdown');
+        const flashEl = document.getElementById('flash');
+
+        let stream = null;
+        let isMirrored = true;
+        let currentFilter = 'none';
+        let autoStickersEnabled = true;
+        let manualStickers = [];
+        let draggingSticker = null;
+        let dragOffsetX = 0;
+        let dragOffsetY = 0;
+        let capturedFrames = [];
+
+        // Auto stickers preset per filter
+        const autoStickerPresets = {
+            none: [
+                { emoji: '✨', x: 110, y: 100, size: 70 },
+                { emoji: '✌️', x: 690, y: 500, size: 75 }
+            ],
+            bright: [
+                { emoji: '🌟', x: 110, y: 100, size: 75 },
+                { emoji: '💖', x: 690, y: 110, size: 75 }
+            ],
+            vintage: [
+                { emoji: '🎞️', x: 115, y: 100, size: 70 },
+                { emoji: '🌻', x: 685, y: 495, size: 75 }
+            ],
+            bw: [
+                { emoji: '🖤', x: 110, y: 100, size: 70 },
+                { emoji: '🎬', x: 690, y: 495, size: 70 }
+            ],
+            pinky: [
+                { emoji: '🎀', x: 115, y: 100, size: 75 },
+                { emoji: '🌸', x: 685, y: 110, size: 75 },
+                { emoji: '💕', x: 685, y: 495, size: 70 }
+            ],
+            cool: [
+                { emoji: '🦋', x: 115, y: 100, size: 75 },
+                { emoji: '❄️', x: 685, y: 495, size: 70 }
+            ]
+        };
+
+        // Draw placeholder before camera starts
+        function drawPlaceholder() {
+            ctx.fillStyle = '#16162a';
+            ctx.fillRect(0, 0, liveCanvas.width, liveCanvas.height);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('Klik "Nyalakan Kamera" untuk Mulai', liveCanvas.width / 2, liveCanvas.height / 2 - 10);
+            ctx.font = '16px sans-serif';
+            ctx.fillStyle = '#adb5bd';
+            ctx.fillText('Pastikan izin kamera diaktifkan pada browser Anda', liveCanvas.width / 2, liveCanvas.height / 2 + 24);
+        }
+        drawPlaceholder();
+
+        // Start Camera
+        btnStartCam.addEventListener('click', async () => {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { width: { ideal: 1280 }, height: { ideal: 960 }, facingMode: 'user' },
+                    audio: false
+                });
+                video.srcObject = stream;
+                await video.play();
+                btnCapture.disabled = false;
+                btnStartCam.textContent = '✅ Kamera Aktif';
+                requestAnimationFrame(renderLoop);
+            } catch (err) {
+                alert('Tidak dapat mengakses kamera. Pastikan Anda membuka halaman ini melalui HTTPS/localhost dan mengizinkan akses kamera.');
+            }
+        });
+
+        // Mirror toggle
+        btnMirror.addEventListener('click', () => {
+            isMirrored = !isMirrored;
+            btnMirror.textContent = isMirrored ? '🪞 Mirror: ON' : '🪞 Mirror: OFF';
+        });
+
+        // Filter selection
+        document.querySelectorAll('#filterOptions .pill-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#filterOptions .pill-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+            });
+        });
+
+        // Auto sticker toggle
+        document.getElementById('autoStickerToggle').addEventListener('change', (e) => {
+            autoStickersEnabled = e.target.checked;
+        });
+
+        // Add manual sticker
+        document.querySelectorAll('#stickerPalette .sticker-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const size = parseInt(document.getElementById('stickerSize').value, 10);
+                manualStickers.push({
+                    emoji: btn.dataset.sticker,
+                    x: liveCanvas.width / 2 + (Math.random() * 80 - 40),
+                    y: liveCanvas.height / 2 + (Math.random() * 80 - 40),
+                    size: size
+                });
+            });
+        });
+
+        // Clear manual stickers
+        document.getElementById('btnClearStickers').addEventListener('click', () => {
+            manualStickers = [];
+        });
+
+        // Dragging manual stickers on canvas
+        function getCanvasCoords(e) {
+            const rect = liveCanvas.getBoundingClientRect();
+            const scaleX = liveCanvas.width / rect.width;
+            const scaleY = liveCanvas.height / rect.height;
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
+        }
+
+        function handlePointerDown(e) {
+            const pos = getCanvasCoords(e);
+            for (let i = manualStickers.length - 1; i >= 0; i--) {
+                const s = manualStickers[i];
+                const dist = Math.hypot(pos.x - s.x, pos.y - s.y);
+                if (dist <= s.size * 0.65) {
+                    draggingSticker = s;
+                    dragOffsetX = pos.x - s.x;
+                    dragOffsetY = pos.y - s.y;
+                    break;
+                }
+            }
+        }
+
+        function handlePointerMove(e) {
+            if (!draggingSticker) return;
+            e.preventDefault();
+            const pos = getCanvasCoords(e);
+            draggingSticker.x = pos.x - dragOffsetX;
+            draggingSticker.y = pos.y - dragOffsetY;
+        }
+
+        function handlePointerUp() {
+            draggingSticker = null;
+        }
+
+        liveCanvas.addEventListener('mousedown', handlePointerDown);
+        liveCanvas.addEventListener('mousemove', handlePointerMove);
+        window.addEventListener('mouseup', handlePointerUp);
+        liveCanvas.addEventListener('touchstart', handlePointerDown, { passive: false });
+        liveCanvas.addEventListener('touchmove', handlePointerMove, { passive: false });
+        window.addEventListener('touchend', handlePointerUp);
+
+        // Get CSS filter string
+        function getFilterCSS(filterName) {
+            switch (filterName) {
+                case 'bright': return 'brightness(1.12) contrast(1.06) saturate(1.15)';
+                case 'vintage': return 'sepia(0.35) contrast(1.08) brightness(1.04) saturate(1.2)';
+                case 'bw': return 'grayscale(1) contrast(1.2)';
+                case 'pinky': return 'brightness(1.08) saturate(1.25) hue-rotate(-12deg)';
+                case 'cool': return 'brightness(1.05) contrast(1.08) hue-rotate(15deg) saturate(1.1)';
+                default: return 'none';
+            }
+        }
+
+        // Main Render Loop
+        function renderLoop() {
+            if (video.readyState >= 2) {
+                ctx.save();
+                ctx.filter = getFilterCSS(currentFilter);
+
+                // Cover crop video to 4:3 canvas
+                const vw = video.videoWidth;
+                const vh = video.videoHeight;
+                const targetRatio = liveCanvas.width / liveCanvas.height;
+                const videoRatio = vw / vh;
+                let sx = 0, sy = 0, sw = vw, sh = vh;
+
+                if (videoRatio > targetRatio) {
+                    sw = vh * targetRatio;
+                    sx = (vw - sw) / 2;
+                } else {
+                    sh = vw / targetRatio;
+                    sy = (vh - sh) / 2;
+                }
+
+                if (isMirrored) {
+                    ctx.translate(liveCanvas.width, 0);
+                    ctx.scale(-1, 1);
+                }
+
+                ctx.drawImage(video, sx, sy, sw, sh, 0, 0, liveCanvas.width, liveCanvas.height);
+                ctx.restore();
+
+                // Draw Auto Stickers
+                if (autoStickersEnabled && autoStickerPresets[currentFilter]) {
+                    autoStickerPresets[currentFilter].forEach(s => {
+                        drawEmojiSticker(ctx, s.emoji, s.x, s.y, s.size);
+                    });
+                }
+
+                // Draw Manual Stickers
+                manualStickers.forEach(s => {
+                    drawEmojiSticker(ctx, s.emoji, s.x, s.y, s.size);
+                });
+            }
+            requestAnimationFrame(renderLoop);
+        }
+
+        function drawEmojiSticker(targetCtx, emoji, x, y, size) {
+            targetCtx.save();
+            targetCtx.font = `${size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+            targetCtx.textAlign = 'center';
+            targetCtx.textBaseline = 'middle';
+            targetCtx.shadowColor = 'rgba(0,0,0,0.25)';
+            targetCtx.shadowBlur = 8;
+            targetCtx.fillText(emoji, x, y);
+            targetCtx.restore();
+        }
+
+        // Capture Sequence
+        btnCapture.addEventListener('click', async () => {
+            if (!stream) return;
+            btnCapture.disabled = true;
+            capturedFrames = [];
+
+            const totalPoses = parseInt(document.getElementById('poseCount').value, 10);
+            const seconds = parseInt(document.getElementById('timerSec').value, 10);
+
+            for (let i = 0; i < totalPoses; i++) {
+                await runCountdown(seconds);
+                triggerFlash();
+
+                // Capture HD frame
+                const frameCanvas = document.createElement('canvas');
+                frameCanvas.width = liveCanvas.width;
+                frameCanvas.height = liveCanvas.height;
+                frameCanvas.getContext('2d').drawImage(liveCanvas, 0, 0);
+                capturedFrames.push(frameCanvas);
+
+                await sleep(500);
+            }
+
+            btnCapture.disabled = false;
+            generateOutputs();
+        });
+
+        function runCountdown(sec) {
+            return new Promise(resolve => {
+                countdownEl.style.display = 'block';
+                let current = sec;
+                countdownEl.textContent = current;
+
+                const interval = setInterval(() => {
+                    current--;
+                    if (current > 0) {
+                        countdownEl.textContent = current;
+                    } else {
+                        clearInterval(interval);
+                        countdownEl.style.display = 'none';
+                        resolve();
+                    }
+                }, 1000);
+            });
+        }
+
+        function triggerFlash() {
+            flashEl.style.opacity = '0.9';
+            setTimeout(() => {
+                flashEl.style.opacity = '0';
+            }, 150);
+        }
+
+        function sleep(ms) {
+            return new Promise(r => setTimeout(r, ms));
+        }
+
+        // Generate HD Photo Strip & HD GIF
+        async function generateOutputs() {
+            const resultsArea = document.getElementById('resultsArea');
+            resultsArea.style.display = 'block';
+            resultsArea.scrollIntoView({ behavior: 'smooth' });
+
+            // 1. Build HD Photo Strip
+            const stripCanvas = document.getElementById('stripCanvas');
+            const sCtx = stripCanvas.getContext('2d');
+            const frameColor = document.getElementById('frameColor').value;
+            const textColor = document.getElementById('textColor').value;
+            const caption = document.getElementById('stripCaption').value || 'POTOBOOTH TISH';
+
+            const pad = 36;
+            const gap = 24;
+            const footerH = 110;
+            const photoW = 640;
+            const photoH = 480;
+
+            stripCanvas.width = photoW + pad * 2;
+            stripCanvas.height = pad + (photoH + gap) * capturedFrames.length - gap + footerH;
+
+            sCtx.fillStyle = frameColor;
+            sCtx.fillRect(0, 0, stripCanvas.width, stripCanvas.height);
+
+            capturedFrames.forEach((fc, idx) => {
+                const y = pad + idx * (photoH + gap);
+                sCtx.drawImage(fc, pad, y, photoW, photoH);
+            });
+
+            // Caption & Date
+            sCtx.fillStyle = textColor;
+            sCtx.font = 'bold 28px sans-serif';
+            sCtx.textAlign = 'center';
+            sCtx.fillText(caption, stripCanvas.width / 2, stripCanvas.height - 54);
+
+            const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            sCtx.font = '16px sans-serif';
+            sCtx.globalAlpha = 0.75;
+            sCtx.fillText(today, stripCanvas.width / 2, stripCanvas.height - 24);
+            sCtx.globalAlpha = 1;
+
+            document.getElementById('downloadStrip').href = stripCanvas.toDataURL('image/png');
+
+            // 2. Build Crisp HD GIF (640x480 with adaptive per-frame palette & Floyd-Steinberg dithering)
+            const gifStatus = document.getElementById('gifStatus');
+            const gifResult = document.getElementById('gifResult');
+            const downloadGif = document.getElementById('downloadGif');
+
+            gifStatus.style.display = 'block';
+            gifStatus.textContent = '⏳ Merender GIF HD Jernih...';
+            gifResult.style.display = 'none';
+            downloadGif.style.display = 'none';
+
+            await sleep(50);
+
+            const gifW = 640;
+            const gifH = 480;
+            const gifFramesData = capturedFrames.map(fc => {
+                const tempC = document.createElement('canvas');
+                tempC.width = gifW;
+                tempC.height = gifH;
+                const tCtx = tempC.getContext('2d');
+                tCtx.imageSmoothingEnabled = true;
+                tCtx.imageSmoothingQuality = 'high';
+                tCtx.drawImage(fc, 0, 0, gifW, gifH);
+                return tCtx.getImageData(0, 0, gifW, gifH);
+            });
+
+            const gifBlob = encodeCrispGIF(gifFramesData, gifW, gifH, 45); // 45 = 450ms per frame
+            const gifUrl = URL.createObjectURL(gifBlob);
+
+            gifStatus.style.display = 'none';
+            gifResult.src = gifUrl;
+            gifResult.style.display = 'inline-block';
+            downloadGif.href = gifUrl;
+            downloadGif.style.display = 'inline-flex';
+        }
+
+        // High-Precision GIF89a Encoder with Adaptive Median-Cut Palette & Error Diffusion
+        function encodeCrispGIF(frames, width, height, delayCs) {
+            const bytes = [];
+            function writeStr(s) { for (let i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); }
+            function writeU16(v) { bytes.push(v & 0xff, (v >> 8) & 0xff); }
+
+            // Header
+            writeStr('GIF89a');
+            writeU16(width);
+            writeU16(height);
+            bytes.push(0x77, 0x00, 0x00); // No global color table, 8-bit color resolution
+
+            // Netscape Loop Extension
+            bytes.push(0x21, 0xff, 0x0b);
+            writeStr('NETSCAPE2.0');
+            bytes.push(0x03, 0x01, 0x00, 0x00, 0x00);
+
+            frames.forEach(imgData => {
+                // Build adaptive 256-color palette for this frame
+                const { palette, indexedPixels } = quantizeFrame(imgData.data, width, height);
+
+                // Graphic Control Extension
+                bytes.push(0x21, 0xf9, 0x04, 0x00);
+                writeU16(delayCs);
+                bytes.push(0x00, 0x00);
+
+                // Image Descriptor with Local Color Table (256 colors -> size code 7)
+                bytes.push(0x2c);
+                writeU16(0);
+                writeU16(0);
+                writeU16(width);
+                writeU16(height);
+                bytes.push(0x87); // Local color table flag + 256 entries
+
+                // Write Local Color Table
+                for (let i = 0; i < 256; i++) {
+                    const c = palette[i] || [0, 0, 0];
+                    bytes.push(c[0], c[1], c[2]);
+                }
+
+                // LZW Minimum Code Size
+                const minCodeSize = 8;
+                bytes.push(minCodeSize);
+
+                // LZW Encode
+                const lzwData = lzwEncode(indexedPixels, minCodeSize);
+                let offset = 0;
+                while (offset < lzwData.length) {
+                    const chunkLen = Math.min(255, lzwData.length - offset);
+                    bytes.push(chunkLen);
+                    for (let i = 0; i < chunkLen; i++) {
+                        bytes.push(lzwData[offset++]);
+                    }
+                }
+                bytes.push(0x00); // Block terminator
+            });
+
+            bytes.push(0x3b); // Trailer
+            return new Blob([new Uint8Array(bytes)], { type: 'image/gif' });
+        }
+
+        // Median-Cut Quantization + Light Floyd-Steinberg Dithering for Sharp HD Quality
+        function quantizeFrame(rgba, width, height) {
+            const sampleStep = 4;
+            const samples = [];
+            for (let i = 0; i < rgba.length; i += 4 * sampleStep) {
+                samples.push([rgba[i], rgba[i + 1], rgba[i + 2]]);
+            }
+
+            // Split boxes until 256 buckets
+            let boxes = [samples];
+            while (boxes.length < 256) {
+                let bestIdx = -1;
+                let maxRange = -1;
+                let bestChannel = 0;
+
+                for (let b = 0; b < boxes.length; b++) {
+                    const box = boxes[b];
+                    if (box.length < 2) continue;
+                    for (let ch = 0; ch < 3; ch++) {
+                        let min = 255, max = 0;
+                        for (let p = 0; p < box.length; p++) {
+                            const val = box[p][ch];
+                            if (val < min) min = val;
+                            if (val > max) max = val;
+                        }
+                        if (max - min > maxRange) {
+                            maxRange = max - min;
+                            bestIdx = b;
+                            bestChannel = ch;
+                        }
+                    }
+                }
+
+                if (bestIdx === -1 || maxRange === 0) break;
+                const boxToSplit = boxes[bestIdx];
+                boxToSplit.sort((a, b) => a[bestChannel] - b[bestChannel]);
+                const mid = Math.floor(boxToSplit.length / 2);
+                boxes.splice(bestIdx, 1, boxToSplit.slice(0, mid), boxToSplit.slice(mid));
+            }
+
+            const palette = boxes.map(box => {
+                if (box.length === 0) return [0, 0, 0];
+                let r = 0, g = 0, b = 0;
+                for (let i = 0; i < box.length; i++) {
+                    r += box[i][0];
+                    g += box[i][1];
+                    b += box[i][2];
+                }
+                return [Math.round(r / box.length), Math.round(g / box.length), Math.round(b / box.length)];
+            });
+
+            // Fast nearest color lookup cache
+            const cache = new Map();
+            function nearestColorIndex(r, g, b) {
+                const key = ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2);
+                if (cache.has(key)) return cache.get(key);
+                let bestDist = Infinity;
+                let bestIdx = 0;
+                for (let i = 0; i < palette.length; i++) {
+                    const pr = palette[i][0] - r;
+                    const pg = palette[i][1] - g;
+                    const pb = palette[i][2] - b;
+                    const dist = pr * pr * 0.299 + pg * pg * 0.587 + pb * pb * 0.114;
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        bestIdx = i;
+                    }
+                }
+                cache.set(key, bestIdx);
+                return bestIdx;
+            }
+
+            // Copy buffer for subtle Floyd-Steinberg dithering (eliminates banding without noise)
+            const buf = new Float32Array(width * height * 3);
+            for (let i = 0, j = 0; i < rgba.length; i += 4, j += 3) {
+                buf[j] = rgba[i];
+                buf[j + 1] = rgba[i + 1];
+                buf[j + 2] = rgba[i + 2];
+            }
+
+            const indexedPixels = new Uint8Array(width * height);
+            for (let y = 0; y < height; y++) {
+                for (let x = 0; x < width; x++) {
+                    const pIdx = y * width + x;
+                    const bIdx = pIdx * 3;
+                    const oldR = Math.max(0, Math.min(255, buf[bIdx]));
+                    const oldG = Math.max(0, Math.min(255, buf[bIdx + 1]));
+                    const oldB = Math.max(0, Math.min(255, buf[bIdx + 2]));
+
+                    const palIdx = nearestColorIndex(oldR, oldG, oldB);
+                    indexedPixels[pIdx] = palIdx;
+
+                    const errR = (oldR - palette[palIdx][0]) * 0.5;
+                    const errG = (oldG - palette[palIdx][1]) * 0.5;
+                    const errB = (oldB - palette[palIdx][2]) * 0.5;
+
+                    if (x + 1 < width) {
+                        const n = bIdx + 3;
+                        buf[n] += errR * 0.4375;
+                        buf[n + 1] += errG * 0.4375;
+                        buf[n + 2] += errB * 0.4375;
+                    }
+                    if (y + 1 < height) {
+                        const n = bIdx + width * 3;
+                        buf[n] += errR * 0.3125;
+                        buf[n + 1] += errG * 0.3125;
+                        buf[n + 2] += errB * 0.3125;
+                    }
+                }
+            }
+
+            return { palette, indexedPixels };
+        }
+
+        function lzwEncode(indices, minCodeSize) {
+            const clearCode = 1 << minCodeSize;
+            const eoiCode = clearCode + 1;
+            let codeSize = minCodeSize + 1;
+            let nextCode = eoiCode + 1;
+            let dict = new Map();
+
+            const outBytes = [];
+            let curByte = 0;
+            let curBit = 0;
+
+            function writeCode(code) {
+                curByte |= (code << curBit);
+                curBit += codeSize;
+                while (curBit >= 8) {
+                    outBytes.push(curByte & 0xff);
+                    curByte >>= 8;
+                    curBit -= 8;
+                }
+            }
+
+            writeCode(clearCode);
+            let prefix = indices[0];
+
+            for (let i = 1; i < indices.length; i++) {
+                const k = indices[i];
+                const key = (prefix << 8) | k;
+                if (dict.has(key)) {
+                    prefix = dict.get(key);
+                } else {
+                    writeCode(prefix);
+                    if (nextCode < 4096) {
+                        dict.set(key, nextCode++);
+                        if (nextCode > (1 << codeSize) && codeSize < 12) {
+                            codeSize++;
+                        }
+                    } else {
+                        writeCode(clearCode);
+                        dict.clear();
+                        codeSize = minCodeSize + 1;
+                        nextCode = eoiCode + 1;
+                    }
+                    prefix = k;
+                }
+            }
+
+            writeCode(prefix);
+            writeCode(eoiCode);
+            if (curBit > 0) outBytes.push(curByte & 0xff);
+            return outBytes;
+        }
+    </script>
+</body>
+</html>
