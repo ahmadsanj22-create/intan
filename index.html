@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Photobooth Tish ✨</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 50%, #e0e7ff 100%);
+      --card-bg: rgba(255, 255, 255, 0.92);
+      --primary: #9333ea;
+      --primary-hover: #7e22ce;
+      --accent: #ec4899;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-soft: #e9d5ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Tirai Bilik Foto (Booth Curtain) */
+    .curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      pointer-events: auto;
+      transition: opacity 0.6s ease 0.7s, visibility 0.6s ease 0.7s;
+    }
+    .curtain-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .curtain-panel {
+      width: 50%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #581c87 0px,
+        #7e22ce 24px,
+        #6b21a8 48px,
+        #4c1d95 72px
+      );
+      box-shadow: inset 0 0 40px rgba(0,0,0,0.45);
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .curtain-overlay.opened .curtain-left {
+      transform: translateX(-100%);
+    }
+    .curtain-overlay.opened .curtain-right {
+      transform: translateX(100%);
+    }
+    .curtain-center-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #fff;
+      transition: opacity 0.35s ease;
+    }
+    .curtain-overlay.opened .curtain-center-ui {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .curtain-badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+    .curtain-title {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      text-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+    .curtain-sub {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      max-width: 320px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .btn-enter-booth {
+      background: linear-gradient(135deg, #f472b6, #c084fc);
+      color: #fff;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.45);
+      transition: transform 0.2s ease;
+    }
+    .btn-enter-booth:active {
+      transform: scale(0.96);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      background: linear-gradient(90deg, #9333ea, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .music-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3e8ff;
+      color: #6b21a8;
+      border: 1px solid #d8b4fe;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .music-pill.playing {
+      background: #fae8ff;
+      border-color: #ec4899;
+      color: #be185d;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(147, 51, 234, 0.08);
+    }
+
+    /* Camera Viewport - Anti Gepeng Center Crop */
+    .camera-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #111827;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    video#cameraFeed {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    video#cameraFeed.mirrored {
+      transform: scaleX(-1);
+    }
+
+    /* Filters */
+    .filter-none { filter: none; }
+    .filter-soft { filter: brightness(1.07) contrast(0.95) saturate(1.1); }
+    .filter-vintage { filter: sepia(0.32) contrast(1.08) brightness(1.03); }
+    .filter-bw { filter: grayscale(1) contrast(1.18); }
+    .filter-pink { filter: hue-rotate(-15deg) saturate(1.25) brightness(1.05); }
+
+    .countdown-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.65);
+      background: rgba(0,0,0,0.2);
+      z-index: 10;
+    }
+    .flash-overlay {
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 20;
+      transition: opacity 0.15s ease;
+    }
+    .slot-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(17, 24, 39, 0.65);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Controls Grid */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .btn {
+      border: 1px solid #e5e7eb;
+      background: #fff;
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      flex: 1;
+      min-width: 90px;
+    }
+    .btn.active {
+      background: #f3e8ff;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea, #ec4899);
+      color: #fff;
+      border: none;
+      padding: 13px 16px;
+      font-size: 0.98rem;
+      border-radius: 14px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(147, 51, 234, 0.25);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 10px 0 6px;
+    }
+
+    /* Customization Inputs */
+    .custom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    select, input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    /* Preview & Strip Output */
+    .preview-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    canvas#stripCanvas {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+      background: #fff;
+    }
+
+    /* Session History */
+    .history-list {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .history-item {
+      flex: 0 0 84px;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #f9fafb;
+      text-align: center;
+      padding: 4px;
+    }
+    .history-item.selected {
+      border-color: var(--accent);
+      background: #fdf2f8;
+    }
+    .history-item img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+    .history-item span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .audio-warning {
+      display: none;
+      font-size: 0.78rem;
+      color: #b45309;
+      background: #fef3c7;
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio Musik Lobi: About You -->
+  <audio id="lobbyMusic" src="about-you.mp3" loop preload="auto"></audio>
+
+  <!-- Efek Tirai Bilik Foto (Lobby Curtain) -->
+  <div id="curtainOverlay" class="curtain-overlay">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-center-ui">
+      <div class="curtain-badge">🎵 BGM Lobby: About You</div>
+      <h1 class="curtain-title">Photobooth Tish ✨</h1>
+      <p class="curtain-sub">Abadikan momen manis dalam 4 pose pilihan dengan nuansa musik lobi yang hangat.</p>
+      <button id="btnEnterBooth" class="btn-enter-booth">✨ Masuk Bilik Foto</button>
+    </div>
+  </div>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="brand">📸 Photobooth Tish</div>
+    <button id="btnToggleMusic" class="music-pill" type="button">🔇 Musik: OFF</button>
+  </header>
+
+  <main class="container">
+    <div id="audioWarning" class="audio-warning">
+      ⚠️ File <b>about-you.mp3</b> belum ditemukan di folder yang sama dengan <b>index.html</b>. Pastikan Anda mengunggahnya ke GitHub dengan nama <code>about-you.mp3</code>.
+    </div>
+
+    <!-- Kamera & Kontrol -->
+    <section class="card">
+      <div class="camera-wrapper">
+        <span id="slotBadge" class="slot-badge">Siap Foto (0 / 4)</span>
+        <video id="cameraFeed" class="mirrored filter-none" autoplay playsinline muted></video>
+        <div id="countdownOverlay" class="countdown-overlay">3</div>
+        <div id="flashOverlay" class="flash-overlay"></div>
+      </div>
+
+      <div class="control-row">
+        <button id="btnSwitchCam" class="btn" type="button">🔄 Ganti Kamera</button>
+        <button id="btnMirror" class="btn active" type="button">🪞 Mirror: ON</button>
+        <button id="btnTimer" class="btn" type="button">⏱️ Timer: 3d</button>
+      </div>
+
+      <div class="section-label">Filter Kamera</div>
+      <div class="control-row" id="filterGroup">
+        <button class="btn active" data-filter="filter-none" type="button">Normal</button>
+        <button class="btn" data-filter="filter-soft" type="button">Soft Glow</button>
+        <button class="btn" data-filter="filter-vintage" type="button">Vintage</button>
+        <button class="btn" data-filter="filter-pink" type="button">Rosy</button>
+        <button class="btn" data-filter="filter-bw" type="button">B&amp;W</button>
+      </div>
+
+      <div class="control-row" style="margin-top: 12px;">
+        <button id="btnStartCapture" class="btn-primary" type="button">📸 Mulai Foto (4 Pose)</button>
+      </div>
+      <div class="control-row">
+        <button id="btnRetakeLast" class="btn" type="button" disabled>↩️ Ulang Pose Terakhir</button>
+        <button id="btnResetAll" class="btn" type="button" disabled>🗑️ Reset Semua</button>
+      </div>
+    </section>
+
+    <!-- Kustomisasi Strip & Hasil -->
+    <section class="card">
+      <div class="section-label">Kustomisasi Photo Strip</div>
+      <div class="custom-grid">
+        <div>
+          <select id="frameColor">
+            <option value="#ffffff">Bingkai Putih Klasik</option>
+            <option value="#18181b">Bingkai Hitam Elegan</option>
+            <option value="#fce7f3">Bingkai Pastel Pink</option>
+            <option value="#f3e8ff">Bingkai Lilac Soft</option>
+            <option value="#fef3c7">Bingkai Cream Vintage</option>
+          </select>
+        </div>
+        <div>
+          <select id="fontStyle">
+            <option value="sans">Font Modern Clean</option>
+            <option value="serif">Font Klasik Serif</option>
+            <option value="mono">Font Retro Typewriter</option>
+            <option value="cursive">Font Tulisan Tangan</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="custom-grid">
+        <input type="text" id="stripCaption" maxlength="26" placeholder="Tulis caption strip..." value="Photobooth Tish ✨" />
+        <select id="stampToggle">
+          <option value="on">Stempel Tanggal: ON</option>
+          <option value="off">Stempel Tanggal: OFF</option>
+        </select>
+      </div>
+
+      <div class="preview-area" style="margin-top: 16px;">
+        <canvas id="stripCanvas" width="600" height="1620"></canvas>
+        <div class="control-row" style="width: 100%;">
+          <button id="btnDownloadPng" class="btn-primary" type="button" disabled>⬇️ Unduh Photo Strip (HD PNG)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Riwayat Sesi Sementara -->
+    <section class="card" id="historyCard" style="display: none;">
+      <div class="section-label">Riwayat Foto Sesi Ini (Ketuk untuk melihat)</div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
+
+  <script>
+    // Elemen DOM
+    const lobbyMusic = document.getElementById('lobbyMusic');
+    const btnToggleMusic = document.getElementById('btnToggleMusic');
+    const btnEnterBooth = document.getElementById('btnEnterBooth');
+    const curtainOverlay = document.getElementById('curtainOverlay');
+    const audioWarning = document.getElementById('audioWarning');
+
+    const video = document.getElementById('cameraFeed');
+    const slotBadge = document.getElementById('slotBadge');
+    const countdownOverlay = document.getElementById('countdownOverlay');
+    const flashOverlay = document.getElementById('flashOverlay');
+
+    const btnSwitchCam = document.getElementById('btnSwitchCam');
+    const btnMirror = document.getElementById('btnMirror');
+    const btnTimer = document.getElementById('btnTimer');
+    const btnStartCapture = document.getElementById('btnStartCapture');
+    const btnRetakeLast = document.getElementById('btnRetakeLast');
+    const btnResetAll = document.getElementById('btnResetAll');
+    const btnDownloadPng = document.getElementById('btnDownloadPng');
+
+    const frameColorEl = document.getElementById('frameColor');
+    const fontStyleEl = document.getElementById('fontStyle');
+    const stripCaptionEl = document.getElementById('stripCaption');
+    const stampToggleEl = document.getElementById('stampToggle');
+    const stripCanvas = document.getElementById('stripCanvas');
+    const ctx = stripCanvas.getContext('2d');
+
+    const historyCard = document.getElementById('historyCard');
+    const historyList = document.getElementById('historyList');
+
+    // State
+    let isMusicOn = false;
+    let wasMusicPlayingBeforeShoot = false;
+    let currentFacingMode = 'user';
+    let isMirrored = true;
+    let timerSeconds = 3;
+    let currentFilter = 'filter-none';
+    let currentStream = null;
+    let capturedPhotos = [];
+    let isCapturing = false;
+    let sessionHistory = [];
+
+    // Audio Musik Lobi Setup
+    lobbyMusic.volume = 0.35;
+
+    lobbyMusic.addEventListener('error', () => {
+      audioWarning.style.display = 'block';
+    });
+
+    function playLobbyMusic() {
+      lobbyMusic.play().then(() => {
+        isMusicOn = true;
+        btnToggleMusic.textContent = '🎵 Musik: ON';
+        btnToggleMusic.classList.add('playing');
+      }).catch(() => {
+        isMusicOn = false;
+        btnToggleMusic.textContent = '🔇 Musik: OFF';
+        btnToggleMusic.classList.remove('playing');
+      });
+    }
+
+    function pauseLobbyMusic() {
+      lobbyMusic.pause();
+      isMusicOn = false;
+      btnToggleMusic.textContent = '🔇 Musik: OFF';
+      btnToggleMusic.classList.remove('playing');
+    }
+
+    btnToggleMusic.addEventListener('click', () => {
+      if (isMusicOn) {
+        pauseLobbyMusic();
+      } else {
+        playLobbyMusic();
+      }
+    });
+
+    // Buka Tirai & Mulai Musik Lobi Otomatis
+    btnEnterBooth.addEventListener('click', () => {
+      curtainOverlay.classList.add('opened');
+      playLobbyMusic();
+      startCamera();
+    });
+
+    // Kamera Setup (Anti Gepeng Center Crop)
+    async function startCamera() {
+      if (currentStream) {
+        currentStream.getTracks().forEach(track => track.stop());
+      }
+      try {
+        currentStream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            facingMode: currentFacingMode,
+            width: { ideal: 1280 },
+            height: { ideal: 960 }
+          },
+          audio: false
+        });
+        video.srcObject = currentStream;
+      } catch (err) {
+        alert('Tidak dapat mengakses kamera. Pastikan izin kamera sudah diaktifkan di browser.');
+      }
+    }
+
+    btnSwitchCam.addEventListener('click', () => {
+      currentFacingMode = currentFacingMode === 'user' ? 'environment' : 'user';
+      isMirrored = currentFacingMode === 'user';
+      updateMirrorUI();
+      startCamera();
+    });
+
+    function updateMirrorUI() {
+      if (isMirrored) {
+        video.classList.add('mirrored');
+        btnMirror.textContent = '🪞 Mirror: ON';
+        btnMirror.classList.add('active');
+      } else {
+        video.classList.remove('mirrored');
+        btnMirror.textContent = '🪞 Mirror: OFF';
+        btnMirror.classList.remove('active');
+      }
+    }
+
+    btnMirror.addEventListener('click', () => {
+      isMirrored = !isMirrored;
+      updateMirrorUI();
+    });
+
+    btnTimer.addEventListener('click', () => {
+      const options = [3, 5, 1];
+      const nextIdx = (options.indexOf(timerSeconds) + 1) % options.length;
+      timerSeconds = options[nextIdx];
+      btnTimer.textContent = `⏱️ Timer: ${timerSeconds}d`;
+    });
+
+    // Filter Selection
+    document.querySelectorAll('#filterGroup .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterGroup .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        video.classList.remove(currentFilter);
+        currentFilter = btn.dataset.filter;
+        video.classList.add(currentFilter);
+      });
+    });
+
+    // Efek Suara Shutter Lembut via Web Audio API
+    function playShutterSound() {
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(120, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    // Ambil 1 Frame Center-Crop (Anti Gepeng)
+    function captureSingleFrame() {
+      const targetW = 540;
+      const targetH = 340;
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = targetW;
+      tempCanvas.height = targetH;
+      const tCtx = tempCanvas.getContext('2d');
+
+      const vw = video.videoWidth || 640;
+      const vh = video.videoHeight || 480;
+      const targetRatio = targetW / targetH;
+      const videoRatio = vw / vh;
+
+      let sx = 0, sy = 0, sw = vw, sh = vh;
+      if (videoRatio > targetRatio) {
+        sw = vh * targetRatio;
+        sx = (vw - sw) / 2;
+      } else {
+        sh = vw / targetRatio;
+        sy = (vh - sh) / 2;
+      }
+
+      tCtx.save();
+      if (isMirrored) {
+        tCtx.translate(targetW, 0);
+        tCtx.scale(-1, 1);
+      }
+
+      // Terapkan filter CSS ke canvas
+      const filterMap = {
+        'filter-none': 'none',
+        'filter-soft': 'brightness(1.07) contrast(0.95) saturate(1.1)',
+        'filter-vintage': 'sepia(0.32) contrast(1.08) brightness(1.03)',
+        'filter-pink': 'hue-rotate(-15deg) saturate(1.25) brightness(1.05)',
+        'filter-bw': 'grayscale(1) contrast(1.18)'
+      };
+      tCtx.filter = filterMap[currentFilter] || 'none';
+      tCtx.drawImage(video, sx, sy, sw, sh, 0, 0, targetW, targetH);
+      tCtx.restore();
+
+      // Flash & Shutter
+      playShutterSound();
+      flashOverlay.style.opacity = '0.9';
+      setTimeout(() => { flashOverlay.style.opacity = '0'; }, 140);
+
+      return tempCanvas;
+    }
+
+    function runCountdown(sec) {
+      return new Promise(resolve => {
+        countdownOverlay.style.display = 'flex';
+        let current = sec;
+        countdownOverlay.textContent = current;
+        const interval = setInterval(() => {
+          current--;
+          if (current > 0) {
+            countdownOverlay.textContent = current;
+          } else {
+            clearInterval(interval);
+            countdownOverlay.style.display = 'none';
+            resolve();
+          }
+        }, 1000);
+      });
+    }
+
+    // Mulai Sesi Foto (Otomatis Jeda Lagu Lobi Saat Jepret)
+    btnStartCapture.addEventListener('click', async () => {
+      if (isCapturing) return;
+      isCapturing = true;
+      btnStartCapture.disabled = true;
+
+      // Jeda lagu lobi sementara agar hitung mundur & shutter jelas
+      wasMusicPlayingBeforeShoot = isMusicOn;
+      if (isMusicOn) {
+        lobbyMusic.pause();
+      }
+
+      if (capturedPhotos.length >= 4) {
+        capturedPhotos = [];
+      }
+
+      while (capturedPhotos.length < 4) {
+        slotBadge.textContent = `Bersiap Pose ${capturedPhotos.length + 1} / 4`;
+        await runCountdown(timerSeconds);
+        const frame = captureSingleFrame();
+        capturedPhotos.push(frame);
+        slotBadge.textContent = `Tersimpan (${capturedPhotos.length} / 4)`;
+        renderStrip();
+        await new Promise(r => setTimeout(r, 450));
+      }
+
+      // Putar kembali lagu lobi setelah selesai foto
+      if (wasMusicPlayingBeforeShoot) {
+        playLobbyMusic();
+      }
+
+      isCapturing = false;
+      btnStartCapture.disabled = false;
+      btnStartCapture.textContent = '📸 Foto Ulang 4 Pose';
+      btnRetakeLast.disabled = false;
+      btnResetAll.disabled = false;
+      btnDownloadPng.disabled = false;
+
+      saveToSessionHistory();
+    });
+
+    btnRetakeLast.addEventListener('click', async () => {
+      if (isCapturing || capturedPhotos.length === 0) return;
+      isCapturing = true;
+      capturedPhotos.pop();
+      renderStrip();
+
+      wasMusicPlayingBeforeShoot = isMusicOn;
+      if (isMusicOn) lobbyMusic.pause();
+
+      slotBadge.textContent = `Ulang Pose 4 / 4`;
+      await runCountdown(timerSeconds);
+      capturedPhotos.push(captureSingleFrame());
+      slotBadge.textContent = `Selesai (4 / 4)`;
+      renderStrip();
+
+      if (wasMusicPlayingBeforeShoot) playLobbyMusic();
+      isCapturing = false;
+      saveToSessionHistory();
+    });
+
+    btnResetAll.addEventListener('click', () => {
+      if (isCapturing) return;
+      capturedPhotos = [];
+      slotBadge.textContent = 'Siap Foto (0 / 4)';
+      btnStartCapture.textContent = '📸 Mulai Foto (4 Pose)';
+      btnRetakeLast.disabled = true;
+      btnResetAll.disabled = true;
+      btnDownloadPng.disabled = true;
+      renderStrip();
+    });
+
+    // Render Photo Strip ke Canvas
+    function renderStrip() {
+      const bg = frameColorEl.value;
+      const isDark = bg === '#18181b';
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, stripCanvas.width, stripCanvas.height);
+
+      const padX = 30;
+      const startY = 30;
+      const slotW = 540;
+      const slotH = 340;
+      const gapY = 20;
+
+      for (let i = 0; i < 4; i++) {
+        const y = startY + i * (slotH + gapY);
+        if (capturedPhotos[i]) {
+          ctx.drawImage(capturedPhotos[i], padX, y, slotW, slotH);
+
+          // Stempel tanggal retro opsional di sudut bawah foto
+          if (stampToggleEl.value === 'on') {
+            const now = new Date();
+            const stampText = `'${String(now.getFullYear()).slice(-2)} ${String(now.getMonth()+1).padStart(2,'0')} ${String(now.getDate()).padStart(2,'0')}`;
+            ctx.save();
+            ctx.font = 'bold 18px monospace';
+            ctx.fillStyle = '#fb923c';
+            ctx.shadowColor = 'rgba(0,0,0,0.8)';
+            ctx.shadowBlur = 4;
+            ctx.textAlign = 'right';
+            ctx.fillText(stampText, padX + slotW - 14, y + slotH - 14);
+            ctx.restore();
+          }
+        } else {
+          ctx.fillStyle = isDark ? '#27272a' : '#f3f4f6';
+          ctx.fillRect(padX, y, slotW, slotH);
+          ctx.fillStyle = isDark ? '#71717a' : '#9ca3af';
+          ctx.font = '600 22px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`Pose #${i + 1}`, padX + slotW / 2, y + slotH / 2 + 8);
+        }
+      }
+
+      // Caption & Branding Bawah
+      const fontMap = {
+        sans: 'bold 30px -apple-system, BlinkMacSystemFont, sans-serif',
+        serif: 'bold 32px Georgia, serif',
+        mono: 'bold 28px "Courier New", monospace',
+        cursive: 'italic bold 34px "Brush Script MT", cursive, serif'
+      };
+      ctx.fillStyle = isDark ? '#f9fafb' : '#1f2937';
+      ctx.font = fontMap[fontStyleEl.value] || fontMap.sans;
+      ctx.textAlign = 'center';
+      const caption = stripCaptionEl.value.trim() || 'Photobooth Tish ✨';
+      ctx.fillText(caption, stripCanvas.width / 2, 1525);
+
+      ctx.fillStyle = isDark ? '#a1a1aa' : '#6b7280';
+      ctx.font = '500 18px sans-serif';
+      ctx.fillText('photobooth tish • digital studio', stripCanvas.width / 2, 1568);
+    }
+
+    [frameColorEl, fontStyleEl, stripCaptionEl, stampToggleEl].forEach(el => {
+      el.addEventListener('input', renderStrip);
+      el.addEventListener('change', renderStrip);
+    });
+
+    // Simpan ke Riwayat Sesi Sementara
+    function saveToSessionHistory() {
+      const dataUrl = stripCanvas.toDataURL('image/png');
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      sessionHistory.unshift({ dataUrl, timeStr });
+      if (sessionHistory.length > 5) sessionHistory.pop();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      if (sessionHistory.length === 0) return;
+      historyCard.style.display = 'block';
+      historyList.innerHTML = '';
+      sessionHistory.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'history-item' + (idx === 0 ? ' selected' : '');
+        div.innerHTML = `<img src="${item.dataUrl}" alt="Strip ${idx+1}"><span>#${sessionHistory.length - idx} (${item.timeStr})</span>`;
+        div.addEventListener('click', () => {
+          document.querySelectorAll('.history-item').forEach(el => el.classList.remove('selected'));
+          div.classList.add('selected');
+          const img = new Image();
+          img.onload = () => {
+            ctx.clearRect(0, 0, stripCanvas.width, stripCanvas.height);
+            ctx.drawImage(img, 0, 0);
+          };
+          img.src = item.dataUrl;
+        });
+        historyList.appendChild(div);
+      });
+    }
+
+    // Unduh PNG
+    btnDownloadPng.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = `photobooth-tish-${Date.now()}.png`;
+      link.href = stripCanvas.toDataURL('image/png');
+      link.click();
+    });
+
+    // Render awal canvas kosong
+    renderStrip();
+  </script>
+</body>
+</html>
