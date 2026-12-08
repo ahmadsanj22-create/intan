@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fotobooth Tish 💫</title>
+<style>
+  :root {
+    --bg: #fff9fb;
+    --card: #ffffff;
+    --primary: #ff5c8a;
+    --primary-dark: #e04370;
+    --secondary: #8b5cf6;
+    --text: #2a2228;
+    --muted: #6e5f68;
+    --border: #f3dce4;
+    --shadow: 0 10px 28px rgba(255, 92, 138, 0.12);
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: background 0.3s ease;
+  }
+
+  /* Lampu Layar Terang */
+  body.screen-light {
+    background: #ffffff;
+  }
+  body.screen-light::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    border: 18px solid rgba(255, 250, 240, 0.96);
+    box-shadow: inset 0 0 60px rgba(255, 255, 255, 1);
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Navbar */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .nav-links a:hover { color: var(--primary); }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-secondary { background: #f3e8ff; color: var(--secondary); }
+  .btn-secondary:hover:not(:disabled) { background: #e9d5ff; }
+  .btn-outline { background: #fff; color: var(--text); border: 1.5px solid var(--border); }
+  .btn-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn-gift { background: linear-gradient(135deg, #ff5c8a, #8b5cf6); color: #fff; }
+  .btn-gift:hover:not(:disabled) { opacity: 0.92; }
+  .btn-sm { padding: 7px 12px; font-size: 0.84rem; border-radius: 10px; }
+
+  /* Hero */
+  .hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 46px 20px 30px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    background: #ffe4ec;
+    color: var(--primary-dark);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--primary); }
+  .hero p {
+    max-width: 620px;
+    margin: 0 auto 22px;
+    color: var(--muted);
+    font-size: 1.02rem;
+  }
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Studio Grid */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 16px 20px 60px;
+  }
+  .studio-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .studio-grid { grid-template-columns: 1fr; }
+    .nav-links a.hide-mobile { display: none; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Camera Box 4:3 */
+  .camera-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #1c161a;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  #video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  #video.mirrored { transform: scaleX(-1); }
+  .camera-placeholder {
+    color: #e5d4dc;
+    text-align: center;
+    padding: 20px;
+  }
+  .countdown-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-size: 4.5rem;
+    font-weight: 900;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .flash-overlay {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .control-group {
+    background: #fff5f8;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .control-group label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  select, input[type="text"], input[type="range"] {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    font-size: 0.9rem;
+    background: #fff;
+  }
+  input[type="range"] { padding: 0; }
+
+  /* Frame Grid */
+  .frame-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: 8px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .frame-btn {
+    border: 2px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 6px;
+    background: #fff;
+    cursor: pointer;
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: all 0.15s ease;
+  }
+  .frame-btn:hover { border-color: var(--primary); }
+  .frame-btn.active {
+    border-color: var(--primary);
+    background: #ffe8ef;
+    color: var(--primary-dark);
+  }
+  .frame-swatch {
+    display: block;
+    height: 18px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    border: 1px solid rgba(0,0,0,0.08);
+  }
+
+  /* Preview & QR */
+  .strip-preview-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #faf2f5;
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px dashed #e5c3cf;
+    margin-bottom: 14px;
+  }
+  #stripCanvas {
+    max-width: 240px;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.14);
+  }
+
+  /* QR & Gift Panel */
+  .qr-box {
+    background: #f8f5ff;
+    border: 1px solid #e2d8ff;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .qr-img-wrap {
+    width: 104px;
+    height: 104px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 6px;
+    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .qr-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .qr-info { flex: 1; min-width: 180px; }
+  .qr-info h4 { font-size: 0.95rem; margin-bottom: 4px; color: #4c1d95; }
+  .qr-info p { font-size: 0.8rem; color: var(--muted); margin-bottom: 8px; }
+
+  /* Modal Gift Share */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 22, 26, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 200;
+  }
+  .modal-card {
+    background: #fff;
+    border-radius: 20px;
+    max-width: 440px;
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    text-align: center;
+  }
+  #giftCanvas {
+    max-width: 100%;
+    max-height: 55vh;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    margin: 12px 0;
+  }
+
+  /* Info Section */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 34px;
+  }
+  .info-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .info-card h3 { font-size: 1rem; margin-bottom: 6px; color: var(--primary-dark); }
+  .info-card p { font-size: 0.88rem; color: var(--muted); }
+
+  footer {
+    text-align: center;
+    padding: 24px 16px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    border-top: 1px solid var(--border);
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="brand">Fotobooth Tish 💫</a>
+    <nav class="nav-links">
+      <a href="#studio" class="hide-mobile">Studio Foto</a>
+      <a href="#fitur" class="hide-mobile">Fitur</a>
+      <a href="#panduan" class="hide-mobile">Cara Pakai</a>
+      <a href="#studio" class="btn btn-primary btn-sm">Mulai Foto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="badge">✨ Studio Photo Strip Online Gratis</div>
+  <h1>Abadikan Momen Seru di <span>Fotobooth Tish 💫</span></h1>
+  <p>Ambil photo strip estetik 4:3 langsung dari kamera atau galeri, pilih 14 bingkai tema hewan lucu & anime, lalu bagikan sebagai kartu hadiah lengkap dengan Kode QR asli.</p>
+  <div class="hero-actions">
+    <a href="#studio" class="btn btn-primary">📸 Buka Studio Sekarang</a>
+    <a href="#panduan" class="btn btn-outline">📖 Lihat Panduan</a>
+  </div>
+</section>
+
+<main id="studio" class="container">
+  <div class="studio-grid">
+    <!-- Kolom Kiri: Kamera & Pengaturan -->
+    <div class="card">
+      <div class="card-title">
+        <span>📷 Kamera & Pengaturan</span>
+        <span id="shotStatus" style="font-size:0.84rem; color:var(--primary);">0 / 3 Foto</span>
+      </div>
+
+      <div class="camera-box">
+        <video id="video" autoplay playsinline class="mirrored"></video>
+        <div id="camPlaceholder" class="camera-placeholder">
+          <div style="font-size:2.2rem; margin-bottom:8px;">📸</div>
+          <p>Klik <b>Nyalakan Kamera</b> atau unggah foto dari galeri.</p>
+        </div>
+        <div id="countdown" class="countdown-overlay">3</div>
+        <div id="flash" class="flash-overlay"></div>
+      </div>
+
+      <div class="control-row">
+        <button id="btnStartCam" class="btn btn-primary">🎥 Nyalakan Kamera</button>
+        <button id="btnAutoShoot" class="btn btn-secondary" disabled>⏱️ Mulai Foto Otomatis</button>
+        <button id="btnSingleShoot" class="btn btn-outline" disabled>📸 Jepret 1x</button>
+        <button id="btnReset" class="btn btn-outline">🔄 Ulang</button>
+      </div>
+
+      <div class="control-row">
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          🖼️ Unggah Foto Galeri
+          <input type="file" id="uploadInput" accept="image/*" multiple style="display:none;">
+        </label>
+        <button id="btnMirror" class="btn btn-outline btn-sm">🪞 Mirror: ON</button>
+        <button id="btnLight" class="btn btn-outline btn-sm">💡 Lampu Layar: OFF</button>
+      </div>
+
+      <div class="control-group">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <div style="flex:1; min-width:130px;">
+            <label>Jumlah Slot Foto</label>
+            <select id="slotCount">
+              <option value="2">2 Foto Strip</option>
+              <option value="3" selected>3 Foto Strip</option>
+              <option value="4">4 Foto Strip</option>
+            </select>
+          </div>
+          <div style="flex:1; min-width:130px;">
+            <label>Timer Hitung Mundur</label>
+            <select id="timerSec">
+              <option value="3" selected>3 Detik</option>
+              <option value="5">5 Detik</option>
+              <option value="1">1 Detik (Cepat)</option>
+            </select>
+          </div>
+          <div style="flex:1; min-width:130px;">
+            <label>Filter Warna</label>
+            <select id="filterSelect">
+              <option value="none">Normal Cerah</option>
+              <option value="soft">Soft Glow</option>
+              <option value="vintage">Vintage Hangat</option>
+              <option value="bw">Hitam Putih Klasik</option>
+              <option value="pinky">Peach Kawaii</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Kecerahan Kamera: <span id="brightVal">105%</span></label>
+        <input type="range" id="brightness" min="80" max="150" value="105">
+      </div>
+
+      <div class="control-group" style="margin-bottom:0;">
+        <label>🎨 Pilih Tema Bingkai (14 Desain Hewan, Anime & Estetik)</label>
+        <div id="frameGrid" class="frame-grid"></div>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: Hasil Photo Strip, Gift Share & QR -->
+    <div class="card">
+      <div class="card-title">
+        <span>🖼️ Hasil Photo Strip</span>
+        <span id="sessionBadge" style="font-size:0.78rem; background:#f3e8ff; color:#6d28d9; padding:3px 9px; border-radius:8px; font-weight:700;"></span>
+      </div>
+
+      <div class="strip-preview-wrap">
+        <canvas id="stripCanvas"></canvas>
+      </div>
+
+      <div class="control-group">
+        <label>✍️ Teks Bawah Bingkai</label>
+        <input type="text" id="captionInput" value="Fotobooth Tish 💫" maxlength="32" style="margin-bottom:10px;">
+        <label>🎁 Pesan Kartu Hadiah (Untuk Gift Share & QR)</label>
+        <input type="text" id="giftMessageInput" value="Hadiah kenangan manis buat kamu! 💫" maxlength="60">
+      </div>
+
+      <div class="control-row">
+        <button id="btnDownload" class="btn btn-primary" style="flex:1;">⬇️ Unduh PNG</button>
+        <button id="btnGiftShare" class="btn btn-gift" style="flex:1;">🎁 Gift Share</button>
+      </div>
+
+      <!-- Panel Kode QR Hasil Foto -->
+      <div class="qr-box">
+        <div class="qr-img-wrap">
+          <img id="qrImage" alt="Kode QR Hasil Foto" crossorigin="anonymous">
+        </div>
+        <div class="qr-info">
+          <h4>📱 Kode QR Hasil Foto</h4>
+          <p id="qrDesc">Pindai QR dengan kamera HP untuk melihat info sesi, bingkai & pesan hadiah.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btnRefreshQR" class="btn btn-secondary btn-sm">🔄 Perbarui QR</button>
+            <button id="btnDownloadQR" class="btn btn-outline btn-sm">⬇️ Unduh QR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bagian Fitur & Panduan -->
+  <section id="fitur" class="info-grid">
+    <div class="info-card">
+      <h3>📐 Rasio 4:3 Anti-Gepeng</h3>
+      <p>Pemotongan tengah otomatis memastikan foto dari kamera maupun galeri tetap proporsional dan tajam.</p>
+    </div>
+    <div class="info-card">
+      <h3>🐾 14 Bingkai Hewan & Anime</h3>
+      <p>Tersedia tema Kucing Mochi, Kelinci Stroberi, Anime Sakura, Magical Girl, hingga Film 35mm.</p>
+    </div>
+    <div class="info-card">
+      <h3>🎁 Gift Share & QR Asli</h3>
+      <p>Kemas photo strip menjadi kartu ucapan hadiah lengkap dengan Kode QR yang bisa dipindai kamera HP.</p>
+    </div>
+  </section>
+
+  <section id="panduan" class="info-grid" style="margin-top:16px;">
+    <div class="info-card">
+      <h3>1. Nyalakan Kamera / Unggah</h3>
+      <p>Klik tombol <b>Nyalakan Kamera</b> (gunakan Lampu Layar jika gelap) atau pilih foto dari galeri.</p>
+    </div>
+    <div class="info-card">
+      <h3>2. Jepret & Pilih Bingkai</h3>
+      <p>Gunakan <b>Mulai Foto Otomatis</b> untuk jepret beruntun, lalu pilih tema bingkai dan filter favorit.</p>
+    </div>
+    <div class="info-card">
+      <h3>3. Unduh atau Gift Share</h3>
+      <p>Simpan photo strip PNG atau klik <b>Gift Share</b> untuk membagikan kartu hadiah beserta Kode QR.</p>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Gift Share -->
+<div id="giftModal" class="modal-backdrop">
+  <div class="modal-card">
+    <h3 style="font-size:1.15rem; color:var(--primary-dark);">🎁 Kartu Hadiah Fotobooth Tish</h3>
+    <p style="font-size:0.84rem; color:var(--muted);">Siap dikirim ke teman atau disimpan sebagai kartu kenangan!</p>
+    <canvas id="giftCanvas"></canvas>
+    <div class="control-row" style="justify-content:center; margin-bottom:0;">
+      <button id="btnShareNative" class="btn btn-gift">📤 Bagikan Sekarang</button>
+      <button id="btnDownloadGift" class="btn btn-primary">⬇️ Simpan Kartu</button>
+      <button id="btnCloseModal" class="btn btn-outline">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Dibuat dengan penuh keceriaan untuk <b>Fotobooth Tish 💫</b>
+</footer>
+
+<script>
+(() => {
+  // Data 14 Bingkai (Estetik, Hewan Lucu, Anime)
+  const FRAMES = [
+    { id: "pink", name: "Soft Pink", bg: "#ffd6e5", border: "#ff8fab", text: "#7a1c3b", pattern: "dots", stickers: ["🎀", "💖", "✨", "🌸"] },
+    { id: "cream", name: "Cream Clean", bg: "#fffaf0", border: "#e6ccb2", text: "#5c4738", pattern: "none", stickers: ["🤍", "✨", "🌿", "💫"] },
+    { id: "film", name: "Film 35mm", bg: "#1e1e24", border: "#3a3a45", text: "#f8f9fa", pattern: "film", stickers: ["🎞️", "✨", "📷", "⭐"] },
+    { id: "lilac", name: "Lilac Star", bg: "#ede9fe", border: "#a78bfa", text: "#4c1d95", pattern: "stars", stickers: ["💜", "⭐", "🌙", "✨"] },
+    { id: "cat", name: "Kucing Mochi", bg: "#fff1e6", border: "#f4a261", text: "#6d3b1e", pattern: "paws", stickers: ["🐱", "🐾", "🐟", "🧶"] },
+    { id: "bunny", name: "Kelinci Berry", bg: "#ffe5ec", border: "#fb6f92", text: "#800f2f", pattern: "dots", stickers: ["🐰", "🍓", "🎀", "🌷"] },
+    { id: "bear", name: "Beruang Madu", bg: "#f5ebe0", border: "#b08968", text: "#432818", pattern: "grid", stickers: ["🐻", "🍯", "🍪", "🤎"] },
+    { id: "frog", name: "Kodok Matcha", bg: "#e9f5db", border: "#87b36b", text: "#2d4a22", pattern: "dots", stickers: ["🐸", "🍀", "🍵", "🌼"] },
+    { id: "duck", name: "Bebek Ceria", bg: "#fff9db", border: "#fcc419", text: "#664d03", pattern: "stars", stickers: ["🐥", "🌻", "🍋", "✨"] },
+    { id: "panda", name: "Panda Bambu", bg: "#f1f5f9", border: "#475569", text: "#0f172a", pattern: "grid", stickers: ["🐼", "🎋", "🖤", "🤍"] },
+    { id: "sakura", name: "Anime Sakura", bg: "#ffeef4", border: "#f783ac", text: "#86194c", pattern: "sakura", stickers: ["🌸", "⛩️", "🎐", "💮"] },
+    { id: "magical", name: "Magical Moon", bg: "#f3e8ff", border: "#c084fc", text: "#581c87", pattern: "stars", stickers: ["🌙", "🪄", "💖", "👑"] },
+    { id: "shonen", name: "Shonen Manga", bg: "#fff3bf", border: "#ff6b6b", text: "#9b1c1c", pattern: "manga", stickers: ["⚡", "🔥", "💥", "⭐"] },
+    { id: "neotokyo", name: "Neo Kawaii", bg: "#e0fbfc", border: "#38bdf8", text: "#0c4a6e", pattern: "grid", stickers: ["👾", "🎧", "💎", "🚀"] }
+  ];
+
+  let photos = [];
+  let selectedFrame = FRAMES[0];
+  let isMirrored = true;
+  let isLightOn = false;
+  let stream = null;
+  let isShooting = false;
+  const sessionCode = "TISH-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+
+  // Elemen DOM
+  const video = document.getElementById("video");
+  const camPlaceholder = document.getElementById("camPlaceholder");
+  const countdownEl = document.getElementById("countdown");
+  const flashEl = document.getElementById("flash");
+  const stripCanvas = document.getElementById("stripCanvas");
+  const ctx = stripCanvas.getContext("2d");
+  const giftCanvas = document.getElementById("giftCanvas");
+  const gctx = giftCanvas.getContext("2d");
+
+  const slotCountEl = document.getElementById("slotCount");
+  const timerSecEl = document.getElementById("timerSec");
+  const filterSelectEl = document.getElementById("filterSelect");
+  const brightnessEl = document.getElementById("brightness");
+  const brightValEl = document.getElementById("brightVal");
+  const captionInputEl = document.getElementById("captionInput");
+  const giftMessageInputEl = document.getElementById("giftMessageInput");
+  const shotStatusEl = document.getElementById("shotStatus");
+  const sessionBadgeEl = document.getElementById("sessionBadge");
+  const qrImageEl = document.getElementById("qrImage");
+
+  sessionBadgeEl.textContent = "ID: " + sessionCode;
+
+  // Render Pilihan Bingkai
+  const frameGrid = document.getElementById("frameGrid");
+  FRAMES.forEach(frame => {
+    const btn = document.createElement("button");
+    btn.className = "frame-btn" + (frame.id === selectedFrame.id ? " active" : "");
+    btn.innerHTML = `<span class="frame-swatch" style="background:${frame.bg}; border-color:${frame.border};"></span>${frame.stickers[0]} ${frame.name}`;
+    btn.onclick = () => {
+      selectedFrame = frame;
+      document.querySelectorAll(".frame-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderStrip();
+      updateQR();
+    };
+    frameGrid.appendChild(btn);
+  });
+
+  // Filter CSS String
+  function getFilterString() {
+    const b = brightnessEl.value;
+    const f = filterSelectEl.value;
+    let extra = "";
+    if (f === "soft") extra = " contrast(95%) saturate(112%)";
+    else if (f === "vintage") extra = " sepia(28%) contrast(105%) saturate(110%)";
+    else if (f === "bw") extra = " grayscale(100%) contrast(115%)";
+    else if (f === "pinky") extra = " saturate(125%) hue-rotate(-8deg)";
+    return `brightness(${b}%)${extra}`;
+  }
+
+  function applyLiveFilter() {
+    brightValEl.textContent = brightnessEl.value + "%";
+    video.style.filter = getFilterString();
+  }
+
+  // Nyalakan Kamera
+  document.getElementById("btnStartCam").onclick = async () => {
+    try {
+      if (stream) {
+        stream.getTracks().forEach(t => t.stop());
+      }
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
+        audio: false
+      });
+      video.srcObject = stream;
+      video.style.display = "block";
+      camPlaceholder.style.display = "none";
+      applyLiveFilter();
+      document.getElementById("btnAutoShoot").disabled = false;
+      document.getElementById("btnSingleShoot").disabled = false;
+      document.getElementById("btnStartCam").textContent = "🎥 Kamera Aktif";
+    } catch (err) {
+      alert("Kamera tidak dapat diakses. Pastikan izin kamera aktif atau gunakan tombol Unggah Foto Galeri.");
+    }
+  };
+
+  // Mirror & Lampu Layar
+  document.getElementById("btnMirror").onclick = function () {
+    isMirrored = !isMirrored;
+    video.classList.toggle("mirrored", isMirrored);
+    this.textContent = "🪞 Mirror: " + (isMirrored ? "ON" : "OFF");
+  };
+
+  document.getElementById("btnLight").onclick = function () {
+    isLightOn = !isLightOn;
+    document.body.classList.toggle("screen-light", isLightOn);
+    this.textContent = "💡 Lampu Layar: " + (isLightOn ? "ON" : "OFF");
+  };
+
+  // Crop 4:3 dari sumber video atau gambar
+  function capture4x3(source, isVideo) {
+    const sw = isVideo ? source.videoWidth : source.naturalWidth;
+    const sh = isVideo ? source.videoHeight : source.naturalHeight;
+    if (!sw || !sh) return null;
+
+    const targetRatio = 4 / 3;
+    const srcRatio = sw / sh;
+    let sx = 0, sy = 0, sWidth = sw, sHeight = sh;
+
+    if (srcRatio > targetRatio) {
+      sWidth = sh * targetRatio;
+      sx = (sw - sWidth) / 2;
+    } else {
+      sHeight = sw / targetRatio;
+      sy = (sh - sHeight) / 2;
+    }
+
+    const off = document.createElement("canvas");
+    off.width = 800;
+    off.height = 600;
+    const octx = off.getContext("2d");
+
+    if (isVideo) {
+      octx.filter = getFilterString();
+      if (isMirrored) {
+        octx.translate(off.width, 0);
+        octx.scale(-1, 1);
+      }
+    }
+    octx.drawImage(source, sx, sy, sWidth, sHeight, 0, 0, off.width, off.height);
+    return off;
+  }
+
+  function triggerFlash() {
+    flashEl.style.opacity = "0.9";
+    setTimeout(() => { flashEl.style.opacity = "0"; }, 140);
+  }
+
+  function runCountdown(sec) {
+    return new Promise(resolve => {
+      let count = sec;
+      countdownEl.style.display = "flex";
+      countdownEl.textContent = count;
+      const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          countdownEl.textContent = count;
+        } else {
+          clearInterval(timer);
+          countdownEl.style.display = "none";
+          resolve();
+        }
+      }, 1000);
+    });
+  }
+
+  // Jepret 1x
+  document.getElementById("btnSingleShoot").onclick = async () => {
+    if (isShooting || !stream) return;
+    const maxSlots = parseInt(slotCountEl.value, 10);
+    if (photos.length >= maxSlots) photos = [];
+    isShooting = true;
+    await runCountdown(parseInt(timerSecEl.value, 10));
+    triggerFlash();
+    const shot = capture4x3(video, true);
+    if (shot) photos.push(shot);
+    isShooting = false;
+    updateStatus();
+    renderStrip();
+  };
+
+  // Foto Otomatis Beruntun
+  document.getElementById("btnAutoShoot").onclick = async () => {
+    if (isShooting || !stream) return;
+    isShooting = true;
+    photos = [];
+    updateStatus();
+    renderStrip();
+    const maxSlots = parseInt(slotCountEl.value, 10);
+    const sec = parseInt(timerSecEl.value, 10);
+
+    for (let i = 0; i < maxSlots; i++) {
+      await runCountdown(sec);
+      triggerFlash();
+      const shot = capture4x3(video, true);
+      if (shot) photos.push(shot);
+      updateStatus();
+      renderStrip();
+    }
+    isShooting = false;
+  };
+
+  // Unggah Galeri
+  document.getElementById("uploadInput").onchange = (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    const maxSlots = parseInt(slotCountEl.value, 10);
+    files.slice(0, maxSlots).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          if (photos.length >= maxSlots) photos = [];
+          const cropped = capture4x3(img, false);
+          if (cropped) photos.push(cropped);
+          updateStatus();
+          renderStrip();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = "";
+  };
+
+  // Reset
+  document.getElementById("btnReset").onclick = () => {
+    if (isShooting) return;
+    photos = [];
+    updateStatus();
+    renderStrip();
+  };
+
+  function updateStatus() {
+    const maxSlots = parseInt(slotCountEl.value, 10);
+    shotStatusEl.textContent = `${photos.length} / ${maxSlots} Foto`;
+  }
+
+  // Gambar Pola Latar Bingkai
+  function drawPattern(targetCtx, w, h, frame) {
+    targetCtx.save();
+    targetCtx.fillStyle = frame.border;
+    targetCtx.globalAlpha = 0.22;
+
+    if (frame.pattern === "dots" || frame.pattern === "sakura") {
+      for (let y = 18; y < h; y += 34) {
+        for (let x = 18; x < w; x += 34) {
+          targetCtx.beginPath();
+          targetCtx.arc(x + (y % 68 === 0 ? 10 : 0), y, 4, 0, Math.PI * 2);
+          targetCtx.fill();
+        }
+      }
+    } else if (frame.pattern === "grid") {
+      targetCtx.strokeStyle = frame.border;
+      targetCtx.lineWidth = 1.5;
+      for (let x = 0; x < w; x += 28) {
+        targetCtx.beginPath(); targetCtx.moveTo(x, 0); targetCtx.lineTo(x, h); targetCtx.stroke();
+      }
+      for (let y = 0; y < h; y += 28) {
+        targetCtx.beginPath(); targetCtx.moveTo(0, y); targetCtx.lineTo(w, y); targetCtx.stroke();
+      }
+    } else if (frame.pattern === "film") {
+      targetCtx.globalAlpha = 0.75;
+      targetCtx.fillStyle = "#ffffff";
+      for (let y = 16; y < h - 16; y += 30) {
+        targetCtx.fillRect(8, y, 8, 14);
+        targetCtx.fillRect(w - 16, y, 8, 14);
+      }
+    } else if (frame.pattern === "stars" || frame.pattern === "manga") {
+      targetCtx.font = "16px sans-serif";
+      for (let y = 24; y < h; y += 52) {
+        for (let x = 20; x < w; x += 52) {
+          targetCtx.fillText(frame.pattern === "stars" ? "✦" : "⚡", x, y);
+        }
+      }
+    } else if (frame.pattern === "paws") {
+      targetCtx.font = "15px sans-serif";
+      for (let y = 26; y < h; y += 54) {
+        for (let x = 22; x < w; x += 54) {
+          targetCtx.fillText("🐾", x, y);
+        }
+      }
+    }
+    targetCtx.restore();
+  }
+
+  // Render Photo Strip Utama
+  function renderStrip() {
+    const slots = parseInt(slotCountEl.value, 10);
+    const padX = 28;
+    const padTop = 28;
+    const gap = 18;
+    const photoW = 400;
+    const photoH = 300; // 4:3
+    const footerH = 84;
+
+    const totalW = photoW + padX * 2;
+    const totalH = padTop + slots * photoH + (slots - 1) * gap + footerH;
+
+    stripCanvas.width = totalW;
+    stripCanvas.height = totalH;
+
+    // Background & Pola
+    ctx.fillStyle = selectedFrame.bg;
+    ctx.fillRect(0, 0, totalW, totalH);
+    drawPattern(ctx, totalW, totalH, selectedFrame);
+
+    // Border Luar
+    ctx.strokeStyle = selectedFrame.border;
+    ctx.lineWidth = 8;
+    ctx.strokeRect(4, 4, totalW - 8, totalH - 8);
+
+    // Slot Foto
+    for (let i = 0; i < slots; i++) {
+      const y = padTop + i * (photoH + gap);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(padX - 4, y - 4, photoW + 8, photoH + 8);
+
+      if (photos[i]) {
+        ctx.drawImage(photos[i], padX, y, photoW, photoH);
+      } else {
+        ctx.fillStyle = "#f3e8ee";
+        ctx.fillRect(padX, y, photoW, photoH);
+        ctx.fillStyle = "#9d8189";
+        ctx.font = "bold 20px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`Slot Foto #${i + 1}`, padX + photoW / 2, y + photoH / 2 + 6);
+      }
+
+      // Stiker Sudut Otomatis
+      ctx.font = "26px sans-serif";
+      ctx.textAlign = "center";
+      const sLeft = selectedFrame.stickers[i % selectedFrame.stickers.length];
+      const sRight = selectedFrame.stickers[(i + 1) % selectedFrame.stickers.length];
+      ctx.fillText(sLeft, padX + 12, y + 24);
+      ctx.fillText(sRight, padX + photoW - 12, y + photoH - 8);
+    }
+
+    // Caption & Tanggal
+    const caption = captionInputEl.value.trim() || "Fotobooth Tish 💫";
+    const today = new Date().toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" });
+    ctx.fillStyle = selectedFrame.text;
+    ctx.textAlign = "center";
+    ctx.font = "bold 22px sans-serif";
+    ctx.fillText(caption, totalW / 2, totalH - 42);
+    ctx.font = "600 13px sans-serif";
+    ctx.globalAlpha = 0.8;
+    ctx.fillText(`${today} • ${sessionCode}`, totalW / 2, totalH - 18);
+    ctx.globalAlpha = 1;
+  }
+
+  // Generator Kode QR Asli (Bisa di-scan kamera HP)
+  function getQRPayloadText() {
+    const caption = captionInputEl.value.trim() || "Fotobooth Tish";
+    const giftMsg = giftMessageInputEl.value.trim() || "Kenangan manis!";
+    return `FOTOBOOTH TISH 💫 | ID: ${sessionCode} | Bingkai: ${selectedFrame.name} | Judul: ${caption} | Pesan: ${giftMsg}`;
+  }
+
+  function updateQR() {
+    const data = encodeURIComponent(getQRPayloadText());
+    qrImageEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${data}`;
+  }
+
+  document.getElementById("btnRefreshQR").onclick = updateQR;
+
+  // Unduh QR PNG
+  document.getElementById("btnDownloadQR").onclick = async () => {
+    try {
+      const resp = await fetch(qrImageEl.src);
+      const blob = await resp.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `QR-Fotobooth-Tish-${sessionCode}.png`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      window.open(qrImageEl.src, "_blank");
+    }
+  };
+
+  // Unduh Photo Strip PNG
+  document.getElementById("btnDownload").onclick = () => {
+    const a = document.createElement("a");
+    a.href = stripCanvas.toDataURL("image/png");
+    a.download = `Fotobooth-Tish-${sessionCode}.png`;
+    a.click();
+  };
+
+  // Gift Share: Buat Kartu Hadiah + QR Asli
+  document.getElementById("btnGiftShare").onclick = () => {
+    const modal = document.getElementById("giftModal");
+    modal.style.display = "flex";
+
+    const cardW = 620;
+    const cardH = 860;
+    giftCanvas.width = cardW;
+    giftCanvas.height = cardH;
+
+    // Latar Kartu Hadiah
+    const grad = gctx.createLinearGradient(0, 0, cardW, cardH);
+    grad.addColorStop(0, selectedFrame.bg);
+    grad.addColorStop(1, "#ffffff");
+    gctx.fillStyle = grad;
+    gctx.fillRect(0, 0, cardW, cardH);
+
+    gctx.strokeStyle = selectedFrame.border;
+    gctx.lineWidth = 12;
+    gctx.strokeRect(10, 10, cardW - 20, cardH - 20);
+
+    // Header Kartu Hadiah
+    gctx.fillStyle = selectedFrame.text;
+    gctx.textAlign = "center";
+    gctx.font = "bold 28px sans-serif";
+    gctx.fillText("🎁 SPECIAL PHOTO GIFT 💫", cardW / 2, 56);
+
+    // Gambar Photo Strip di Sisi Kiri Kartu
+    const targetStripH = 620;
+    const scale = targetStripH / stripCanvas.height;
+    const targetStripW = stripCanvas.width * scale;
+    const stripX = 48;
+    const stripY = 86;
+
+    gctx.save();
+    gctx.shadowColor = "rgba(0,0,0,0.18)";
+    gctx.shadowBlur = 16;
+    gctx.drawImage(stripCanvas, stripX, stripY, targetStripW, targetStripH);
+    gctx.restore();
+
+    // Panel Info & QR di Sisi Kanan
+    const rightX = stripX + targetStripW + 30;
+    const rightW = cardW - rightX - 40;
+    const centerRight = rightX + rightW / 2;
+
+    gctx.fillStyle = "#ffffff";
+    gctx.fillRect(rightX, 110, rightW, 560);
+    gctx.strokeStyle = selectedFrame.border;
+    gctx.lineWidth = 3;
+    gctx.strokeRect(rightX, 110, rightW, 560);
+
+    gctx.fillStyle = selectedFrame.text;
+    gctx.font = "bold 20px sans-serif";
+    gctx.fillText("Untuk Kamu ✨", centerRight, 155);
+
+    // Bungkus teks pesan hadiah
+    const msg = giftMessageInputEl.value.trim() || "Kenangan manis buat kamu! 💫";
+    gctx.font = "16px sans-serif";
+    const words = msg.split(" ");
+    let line = "";
+    let lineY = 195;
+    words.forEach(word => {
+      const test = line + word + " ";
+      if (gctx.measureText(test).width > rightW - 28) {
+        gctx.fillText(line.trim(), centerRight, lineY);
+        line = word + " ";
+        lineY += 24;
+      } else {
+        line = test;
+      }
+    });
+    gctx.fillText(line.trim(), centerRight, lineY);
+
+    // Gambar QR Asli di dalam Kartu Hadiah
+    if (qrImageEl.complete && qrImageEl.naturalWidth > 0) {
+      const qrSize = 165;
+      gctx.drawImage(qrImageEl, centerRight - qrSize / 2, 340, qrSize, qrSize);
+    }
+
+    gctx.font = "bold 13px sans-serif";
+    gctx.fillText("Scan QR untuk info foto", centerRight, 530);
+    gctx.font = "12px sans-serif";
+    gctx.fillText(`Tema: ${selectedFrame.name}`, centerRight, 558);
+    gctx.fillText(`Kode: ${sessionCode}`, centerRight, 580);
+    gctx.fillText("Fotobooth Tish 💫", centerRight, 635);
+
+    // Footer Kartu
+    gctx.font = "bold 16px sans-serif";
+    gctx.fillText(`${selectedFrame.stickers.join("  ")}  Dibuat di Fotobooth Tish 💫`, cardW / 2, 795);
+  };
+
+  document.getElementById("btnCloseModal").onclick = () => {
+    document.getElementById("giftModal").style.display = "none";
+  };
+
+  document.getElementById("btnDownloadGift").onclick = () => {
+    const a = document.createElement("a");
+    a.href = giftCanvas.toDataURL("image/png");
+    a.download = `Gift-Fotobooth-Tish-${sessionCode}.png`;
+    a.click();
+  };
+
+  document.getElementById("btnShareNative").onclick = () => {
+    giftCanvas.toBlob(async blob => {
+      if (!blob) return;
+      const file = new File([blob], `Gift-Fotobooth-Tish-${sessionCode}.png`, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            title: "Hadiah Foto dari Fotobooth Tish 💫",
+            text: giftMessageInputEl.value,
+            files: [file]
+          });
+        } catch (err) {}
+      } else {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `Gift-Fotobooth-Tish-${sessionCode}.png`;
+        a.click();
+      }
+    }, "image/png");
+  };
+
+  // Event Listeners Perubahan Pengaturan
+  slotCountEl.onchange = () => {
+    const maxSlots = parseInt(slotCountEl.value, 10);
+    if (photos.length > maxSlots) photos = photos.slice(0, maxSlots);
+    updateStatus();
+    renderStrip();
+  };
+  filterSelectEl.onchange = applyLiveFilter;
+  brightnessEl.oninput = applyLiveFilter;
+  captionInputEl.oninput = () => { renderStrip(); updateQR(); };
+  giftMessageInputEl.oninput = updateQR;
+
+  // Inisialisasi Awal
+  updateStatus();
+  renderStrip();
+  updateQR();
+})();
+</script>
+</body>
+</html>
